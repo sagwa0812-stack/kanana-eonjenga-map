@@ -655,6 +655,7 @@ const STAGES=['관심','바람','계획'];
 const PRESET_NAME={little:'조금만',normal:'보통',active:'적극적으로'};
 const REASK={little:'한 달',normal:'2주',active:'1주'};
 const DAILY_MAX={little:0,normal:3,active:5};
+let CAPSPEED=0;
 let S, sample=null, room=null, downloads=null, seq=1;
 const uid=p=>p+(seq++);
 function fresh(){
@@ -665,7 +666,7 @@ function fresh(){
  S={clock:T0,app:'talk',
   talk:{tab:'chats',view:'list',chatId:null,onb:0,onbFound:[],onbIdx:0},
   map:{view:'home',seg:'eon',roomId:null,placeId:null,sort:'prio',stF:'전체',pF:'전체',q:'',focus:null,hl:null,from:null},
-  set:{onboarded:false,preset:'normal',reask:'2주',dnd:true,q2:'A',smallMax:6,llm:true,debug:false,speed:2500,consent:{c1:true,c2:true,c3:true,c4:false}},
+  set:{onboarded:false,preset:'normal',reask:'2주',dnd:true,q2:'A',smallMax:6,llm:true,debug:false,speed:CAPSPEED||2500,consent:{c1:true,c2:true,c3:true,c4:false}},
   chats,ctx:[],myList:[],
   marks:{},cards:{},dock:{},anchor:{},
   ui:{sheet:null,toast:null,push:null,handoff:null,coach:null,hl:null,menu:null,listCoach:false,mapCoach:false},
@@ -1598,6 +1599,129 @@ function mapShareSheet(){const sh=S.ui.mapShare;const list=Object.values(S.chats
  ${sh.sel?`<button class="mSend" data-act="mapShareSend">1 보내기</button>`:`<div class="msApps"><span><i>${sv('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',20)}</i>URL복사</span><span><i>${sv('<path d="M12 4c-5 0-9 3-9 6.8 0 2.4 1.6 4.5 4 5.7L6.3 20l4-2.5c.6.1 1.1.1 1.7.1 5 0 9-3 9-6.8S17 4 12 4z"/>',20)}</i>메시지</span><span><i>${MIC.dots()}</i>다른앱</span></div>`}</div></div>`}
 function saveSheet(){const pid=S.ui.save.pid;const on=S.myList.includes(pid);
  return `<div class="dim"><div class="sheet"><div class="grab"></div><h3 style="font-size:17px">저장할 그룹</h3>${[['기본 그룹',S.myList.length+'개'],['제주도','22개 · 구독 0'],['성북동','13개']].map((g,i)=>`<button class="gRow" ${i===0?'data-act="saveMine" data-pid="'+pid+'"':''}>${MIC.star()}<span class="mid"><b>${g[0]}</b><small>${g[1]}</small></span><span style="color:${i===0&&on?MB:'#bbb'}">${i===0&&on?`<svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.6L7 20z" fill="${MB}"/></svg>`:MIC.bm()}</span></button>`).join('')}<p style="font-size:12px">카나나 언젠가 그룹은 대화에서 담을 때만 채워져요 · 여기선 내 그룹에만 저장해요</p><button class="b sec full" data-act="sheetClose" style="border-radius:12px">완료</button></div></div>`}
+
+/* ===== Figma 내보내기: 화면 → 편집 가능한 SVG (텍스트는 텍스트 레이어로) ===== */
+const GRAD_BORDER='.ecard,.gradBtn,.eonBtn.on,.plusBtn:not(.done)';
+function toSVG(root){
+ root=root||document.getElementById('screen');
+ const R=root.getBoundingClientRect();const W=Math.round(R.width),H=Math.round(R.height);
+ const defs=[],items=[];let gid=0;const clipIds=new Map();
+ const n=v=>Math.round(v*10)/10;
+ const col=c=>{const m=String(c||'').match(/rgba?\(([^)]+)\)/);if(!m)return null;const p=m[1].split(/[\s,\/]+/).filter(Boolean).map(Number);const a=p.length>3?p[3]:1;if(!(a>0))return null;return {hex:'#'+p.slice(0,3).map(x=>Math.max(0,Math.min(255,Math.round(x))).toString(16).padStart(2,'0')).join(''),a}};
+ const xe=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ const rel=r=>({x:r.left-R.left,y:r.top-R.top,w:r.width,h:r.height});
+ function rrPath(x,y,w,h,rd){let[tl,tr,br,bl]=rd.map(v=>Math.min(v,w/2,h/2));return `M${n(x+tl)} ${n(y)}H${n(x+w-tr)}${tr?`A${n(tr)} ${n(tr)} 0 0 1 ${n(x+w)} ${n(y+tr)}`:''}V${n(y+h-br)}${br?`A${n(br)} ${n(br)} 0 0 1 ${n(x+w-br)} ${n(y+h)}`:''}H${n(x+bl)}${bl?`A${n(bl)} ${n(bl)} 0 0 1 ${n(x)} ${n(y+h-bl)}`:''}V${n(y+tl)}${tl?`A${n(tl)} ${n(tl)} 0 0 1 ${n(x+tl)} ${n(y)}`:''}Z`}
+ const radii=cs=>[cs.borderTopLeftRadius,cs.borderTopRightRadius,cs.borderBottomRightRadius,cs.borderBottomLeftRadius].map(v=>parseFloat(v)||0);
+ function clipOf(el){let p=el.parentElement;while(p&&p!==root){const cs=getComputedStyle(p);if(cs.overflowX!=='visible'||cs.overflowY!=='visible')return p;p=p.parentElement}return null}
+ function clipId(c){if(!c)return null;if(clipIds.has(c))return clipIds.get(c);const id='c'+(++gid);const b=rel(c.getBoundingClientRect());defs.push(`<clipPath id="${id}"><path d="${rrPath(b.x,b.y,b.w,b.h,radii(getComputedStyle(c)))}"/></clipPath>`);clipIds.set(c,id);return id}
+ function grad(bi,b){const m=bi.match(/linear-gradient\((.*)\)\s*$/);if(!m)return null;const parts=m[1].split(/,(?![^(]*\))/).map(s=>s.trim());let ang=180;if(/deg$/.test(parts[0])){ang=parseFloat(parts.shift())}else if(/^to /.test(parts[0])){const d=parts.shift();ang={'to right':90,'to left':270,'to top':0,'to bottom':180}[d]||180}
+  const stops=parts.map((s,i)=>{const cm=s.match(/rgba?\([^)]+\)|#[0-9a-f]+/i);const c=cm?col(cm[0])||{hex:cm[0],a:1}:{hex:'#000',a:0};const pm=s.match(/(-?[\d.]+)%\s*$/);return {c,o:pm?parseFloat(pm[1])/100:i/(Math.max(1,parts.length-1))}});
+  const id='g'+(++gid);const rad=(ang-90)*Math.PI/180;const x1=50-Math.cos(rad)*50,y1=50-Math.sin(rad)*50,x2=50+Math.cos(rad)*50,y2=50+Math.sin(rad)*50;
+  defs.push(`<linearGradient id="${id}" x1="${n(x1)}%" y1="${n(y1)}%" x2="${n(x2)}%" y2="${n(y2)}%">${stops.map(s=>`<stop offset="${n(s.o)}" stop-color="${s.c.hex}"${s.c.a<1?` stop-opacity="${s.c.a}"`:''}/>`).join('')}</linearGradient>`);return id}
+ let brandGrad=null;
+ function push(el,s){items.push({clip:clipId(clipOf(el)),s})}
+ function visibleInClip(el,b){const c=clipOf(el);const cb=c?rel(c.getBoundingClientRect()):{x:0,y:0,w:W,h:H};return b.x<cb.x+cb.w&&b.x+b.w>cb.x&&b.y<cb.y+cb.h&&b.y+b.h>cb.y&&b.x<W&&b.y<H&&b.x+b.w>0&&b.y+b.h>0}
+ function text(tn,el,op){
+  const cs=getComputedStyle(el);const t=tn.textContent;if(!t.trim())return;const c=col(cs.color);if(!c)return;
+  const range=document.createRange();const lines=[];let cur=null;
+  for(let i=0;i<t.length;i++){range.setStart(tn,i);range.setEnd(tn,i+1);const rs=range.getClientRects();if(!rs.length)continue;const r=rs[0];
+   if(!cur||Math.abs(r.top-cur.top)>3){cur={top:r.top,h:r.height,left:r.left,s:''};lines.push(cur)}cur.s+=t[i];cur.h=Math.max(cur.h,r.height)}
+  const fs=parseFloat(cs.fontSize);const fw=parseInt(cs.fontWeight)||400;const ls=parseFloat(cs.letterSpacing)||0;
+  for(const L of lines){const s=L.s.replace(/\s+$/,'');if(!s.trim())continue;const lead=s.length-s.replace(/^\s+/,'').length;const x=L.left-R.left;const y=L.top-R.top+L.h/2+fs*0.35;
+   const b={x,y:L.top-R.top,w:fs*s.length,h:L.h};if(!visibleInClip(el,b))continue;
+   push(el,`<text x="${n(x)}" y="${n(y)}" font-family="Noto Sans KR" font-size="${n(fs)}" font-weight="${fw}"${ls?` letter-spacing="${n(ls)}"`:''} fill="${c.hex}"${c.a*op<1?` fill-opacity="${n(c.a*op)}"`:''} xml:space="preserve">${xe(s.slice(lead)? s : s)}</text>`)}
+ }
+ function svgEl(el,op){const r=rel(el.getBoundingClientRect());if(!r.w||!visibleInClip(el,r))return;const cl=el.cloneNode(true);const c=getComputedStyle(el).color;
+  let s=new XMLSerializer().serializeToString(cl).replace(/currentColor/g,c);s=s.replace(/^<svg/,`<svg x="${n(r.x)}" y="${n(r.y)}"`).replace(/ width="[^"]*"/,` width="${n(r.w)}"`).replace(/ height="[^"]*"/,` height="${n(r.h)}"`).replace(/ style="[^"]*"/,'');
+  if(!/ width=/.test(s.slice(0,200)))s=s.replace(/^<svg/,`<svg width="${n(r.w)}" height="${n(r.h)}"`);
+  push(el,op<1?`<g opacity="${n(op)}">${s}</g>`:s)}
+ function walk(el,op){
+  const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden')return;op*=parseFloat(cs.opacity);if(op<0.02)return;
+  if(el.tagName.toLowerCase()==='svg')return svgEl(el,op);
+  const b=rel(el.getBoundingClientRect());
+  if(b.w>0&&b.h>0){if(!visibleInClip(el,b)&&cs.position!=='absolute'&&cs.position!=='fixed')return;
+   const rd=radii(cs);const bg=col(cs.backgroundColor);const bi=cs.backgroundImage;
+   if(bg)push(el,`<path d="${rrPath(b.x,b.y,b.w,b.h,rd)}" fill="${bg.hex}"${bg.a*op<1?` fill-opacity="${n(bg.a*op)}"`:''}/>`);
+   if(bi&&bi.includes('linear-gradient')){const id=grad(bi.split(/,\s*(?=radial|linear)/)[0],b);if(id)push(el,`<path d="${rrPath(b.x,b.y,b.w,b.h,rd)}" fill="url(#${id})"${op<1?` fill-opacity="${n(op)}"`:''}/>`)}
+   const bw=['Top','Right','Bottom','Left'].map(k=>parseFloat(cs['border'+k+'Width'])||0);const bc=col(cs.borderTopColor)||col(cs.borderBottomColor);
+   if(bc&&bw.every(v=>v>0&&v===bw[0])&&cs.borderTopStyle!=='none'){const w=bw[0];push(el,`<path d="${rrPath(b.x+w/2,b.y+w/2,b.w-w,b.h-w,rd.map(v=>Math.max(0,v-w/2)))}" fill="none" stroke="${bc.hex}" stroke-width="${w}"${cs.borderTopStyle==='dashed'?` stroke-dasharray="${w*3} ${w*2}"`:''}${bc.a*op<1?` stroke-opacity="${n(bc.a*op)}"`:''}/>`)}
+   else{['Top','Bottom'].forEach((k,i)=>{const w=parseFloat(cs['border'+k+'Width'])||0;const c=col(cs['border'+k+'Color']);if(w&&c&&cs['border'+k+'Style']!=='none')push(el,`<rect x="${n(b.x)}" y="${n(i?b.y+b.h-w:b.y)}" width="${n(b.w)}" height="${n(w)}" fill="${c.hex}"/>`)})}
+   if(el.matches(GRAD_BORDER)){if(!brandGrad){brandGrad='bg'+(++gid);defs.push(`<linearGradient id="${brandGrad}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0" stop-color="#F913AB"/><stop offset=".3" stop-color="#FF5ED1"/><stop offset=".55" stop-color="#FF756C"/><stop offset=".78" stop-color="#FD9B3C"/><stop offset="1" stop-color="#FFCB00"/></linearGradient>`)}
+    const o=el.matches('.eonBtn.on,.plusBtn')?-2:0;push(el,`<path d="${rrPath(b.x+1+o,b.y+1+o,b.w-2-2*o,b.h-2-2*o,rd.map(v=>Math.max(0,v-1-o)))}" fill="none" stroke="url(#${brandGrad})" stroke-width="2"/>`)}
+   if((el.tagName==='INPUT'||el.tagName==='TEXTAREA')){const v=el.value||el.placeholder;if(v){const isPh=!el.value;const fs=parseFloat(cs.fontSize);const pl=parseFloat(cs.paddingLeft)||0;const c=isPh?'#9A9A9A':(col(cs.color)||{hex:'#191919'}).hex;
+     push(el,`<text x="${n(b.x+pl)}" y="${n(b.y+(el.tagName==='TEXTAREA'?parseFloat(cs.paddingTop)+fs:b.h/2+fs*0.35))}" font-family="Noto Sans KR" font-size="${n(fs)}" font-weight="400" fill="${c}" xml:space="preserve">${xe(v.slice(0,60))}</text>`)}}
+  }
+  for(const ch of el.childNodes){if(ch.nodeType===3)text(ch,el,op);else if(ch.nodeType===1)walk(ch,op)}
+ }
+ walk(root,1);
+ let body='',cur=undefined,buf=[];
+ const flush=()=>{if(!buf.length)return;body+=cur?`<g clip-path="url(#${cur})">${buf.join('')}</g>`:buf.join('');buf=[]};
+ for(const it of items){if(it.clip!==cur){flush();cur=it.clip}buf.push(it.s)}flush();
+ return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><clipPath id="scr"><rect width="${W}" height="${H}"/></clipPath>${defs.join('')}</defs><g clip-path="url(#scr)"><rect width="${W}" height="${H}" fill="#ffffff"/>${body}</g></svg>`;
+}
+/* ===== 캡처 계획: 여정 단계별 섹션 ===== */
+const WAIT=ms=>new Promise(r=>setTimeout(r,ms));
+function capPlan(){
+ const P_=[];const add=(sec,id,name,fn,w=150)=>P_.push({sec,id,name,fn,w});
+ const J=v=>()=>{PX.reset();PX.sample();if(v)v()};
+ add('01 카카오톡 기본','K-01','채팅 목록',()=>{PX.reset()});
+ add('01 카카오톡 기본','K-02','친구 탭',()=>{S.talk.tab='friends';render()});
+ add('01 카카오톡 기본','K-03','더보기 탭',()=>{S.talk.tab='more';render()});
+ add('01 카카오톡 기본','K-04','설정',()=>{A.kset()});
+ add('01 카카오톡 기본','K-05','설정 › 카나나',()=>{A.kanana()});
+ add('01 카카오톡 기본','K-06','1:1 채팅방 · 장소 카드',J(()=>openChat('minji')));
+ add('01 카카오톡 기본','K-07','키보드 열림',()=>{S.talk.kb=true;S.talk.draft='언젠가 같이 가자';render()});
+ add('01 카카오톡 기본','K-08','+ 메뉴',()=>{S.talk.kb=false;S.talk.draft='';S.ui.plus=true;render()});
+ add('01 카카오톡 기본','K-09','≡ 채팅방 서랍',()=>{S.ui.plus=null;S.talk.drawer=true;render()});
+ add('01 카카오톡 기본','K-10','# 검색 결과 시트',()=>{S.talk.drawer=false;S.talk.draft='#성수 카페';A.hashSubmit()});
+ add('01 카카오톡 기본','K-11','소규모 단톡방',()=>{S.ui.hash=null;openChat('uni')});
+ add('01 카카오톡 기본','K-12','채팅 목록 · 언젠가 켜짐',()=>{S.talk.view='list';S.talk.tab='chats';render()});
+ const O=(id,name,fn)=>add('02 온보딩',id,name,fn);
+ O('O-01','더보기 › 카나나 언젠가 NEW',()=>{PX.reset();S.talk.tab='more';render()});
+ O('O-02','소개',()=>A.openEon());O('O-03','추가 완료',()=>A.onbNext());O('O-04','동의',()=>A.onbNext());O('O-05','개입 정도',()=>A.onbNext());
+ O('O-06','채팅방 고르기',()=>A.onbNext());O('O-07','채팅방 고르기 · 선택',()=>A.roomsAll());O('O-08','다시 묻기 · 방해 금지',()=>A.onbNext());
+ O('O-09','지난 30일',()=>A.onbNext());O('O-10','하나씩 확인',()=>A.onbNext());O('O-11','설정 완료',()=>{A.onbConfirm({v:'y'});A.onbConfirm({v:'n'})});O('O-12','채팅 목록 코치마크',()=>A.onbFinish());
+ const C=(id,name,fn)=>add('03 켜기·끄기·범위',id,name,fn);
+ C('C-01','헤더 로고 · 켜짐',J(()=>openChat('minji')));C('C-02','로고 탭 시트',()=>A.eonToggle());C('C-03','끄기 → 마무리 시트(엔드포인트)',()=>A.toggleRoom());
+ C('C-04','서랍 › 카나나 언젠가',J(()=>{openChat('jiyun');S.talk.drawer=true;render()}));C('C-05','범위 밖 · 베타 안내',J(()=>{openChat('grad');A.eonToggle()}));
+ const demo=(sec,pre,i)=>{const st=DEMOS[i].steps;let k=0;st.forEach((s,j)=>{const isLine=/: /.test(s[0]);if(j===0||!isLine){k++;add(sec,`${pre}-${String(k).padStart(2,'0')}`,s[0].replace(/[()]/g,''),()=>{if(j===0)st.lastRun=-1;for(let q=(st.lastRun??-1)+1;q<=j;q++)st[q][1]();st.lastRun=j},s[2]?CAPSPEED+600:350)}})};
+ demo('04 조금만 · 민지 한 달','L',0);demo('05 보통 · 민지 한 달','N',1);demo('06 적극적으로 · 민지 한 달','A',2);
+ demo('07 톡↔맵 연결','H',3);
+ const H=(id,name,fn,w)=>add('07 톡↔맵 연결',id,name,fn,w);
+ H('H-90','장소 카드 탭 → 카카오맵 열림',J(()=>{openChat('minji');S.ui.splash=true;S.app='map';S.map.view='home';S.map.peek='p1';render()}));
+ H('H-91','장소 미리보기',()=>{S.ui.splash=false;render()});
+ H('H-92','장소 상세 · 언젠가 섹션',()=>A.openPlace({pid:'p1'}));
+ H('H-93','공유하기 · 채팅방 고르기',()=>A.mapShare({pid:'p1'}));
+ H('H-94','공유 · 선택',()=>A.mapShareSel({id:'sua'}));
+ H('H-95','채팅방에 공유했어요',()=>A.mapShareSend(),CAPSPEED+600);
+ H('H-96','채팅방 가기 → 판정 카드',()=>A.goChat({id:'sua'}),CAPSPEED+600);
+ H('H-97','대화 보기 → 근거 메시지',()=>{const k=S.ctx.find(x=>x.chatId==='minji');S.app='talk';openChat('minji');S.ui.hl=k.evid[0];render()});
+ const M=(id,name,fn,w)=>add('08 카카오맵',id,name,fn,w);
+ M('M-01','홈',J(()=>{S.app='map';S.map.view='home';render()}));M('M-02','검색',()=>{S.map.view='search';S.map.q='';render()});
+ M('M-03','검색 결과 목록',()=>{S.map.q='성수';S.map.results=Object.values(PLACES).filter(p=>!p.real&&p.address_name.includes('성수')&&!p.sensitive).map(p=>p.id);render()});
+ M('M-04','결과 지도',()=>A.resultsOnMap());M('M-05','장소 미리보기',()=>A.mapPeek({pid:'p3'}));M('M-06','장소 상세',()=>A.openPlace({pid:'p3'}));
+ M('M-07','저장 그룹 시트',()=>A.saveSheet({pid:'p3'}));M('M-08','저장 탭 · 전체',()=>{S.ui.save=null;S.map.view='fav';S.map.favChip='all';render()});
+ M('M-09','저장 탭 · 카나나 언젠가',()=>A.favChip({v:'eon'}));M('M-10','대화방별 그룹 상세',()=>A.openRoom({id:'minji'}));
+ M('M-11','카나나 언젠가 지도',()=>A.mapTab({v:'eon'}));M('M-12','AI가 담은 장소(적극)',()=>{S.set.preset='active';A.openRoom({id:'__ai'})});M('M-13','왜 담았나요?',()=>{const k=S.ctx.find(x=>x.savedBy==='ai');A.why({ctx:k.id})});
+ demo('09 상황 · 보통 → 적극적으로','X',4);
+ const E=(id,name,fn,w)=>add('09 상황 · 보통 → 적극적으로',id,name,fn,w);
+ E('X-90','민감 장소 링크 경고',J(()=>{openChat('jiyun');PX.line('jiyun',{a:'지윤',link:'p9'});PX.line('jiyun',{a:'지윤',t:'나 여기 다녀야 할 듯'})}),CAPSPEED+600);
+ E('X-91','같은 방 재공유 → 이미 담은 곳',J(()=>{openChat('minji');PX.line('minji',{a:'민지',link:'p1'})}),CAPSPEED+600);
+ E('X-92','범위 밖 단톡 · 반응 없음',J(()=>{openChat('grad');PX.line('grad',{a:'조교',link:'p11'});PX.line('grad',{a:'원생5',t:'다 같이 가요!'})}),CAPSPEED+600);
+ return P_;
+}
+async function capRange(start,count,each){
+ const plan=capPlan();const out=[];const km=KM.status;KM.status='fail';CAPSPEED=250;S.set.speed=250;
+ for(let i=0;i<plan.length&&out.length<count;i++){const it=plan[i];
+  try{await it.fn();}catch(e){out.push({i,id:it.id,err:String(e)});continue}
+  await WAIT(it.w);if(i<start)continue;
+  const svg=toSVG();const name=`${it.sec.slice(0,2)}__${it.id}__${it.name}`;
+  if(each)await each(svg,name,it);out.push({i,id:it.id,name,bytes:svg.length})}
+ KM.status=km;CAPSPEED=0;return out;
+}
+window.__kn={toSVG,capPlan,capRange,state:()=>S,
+ plan:()=>capPlan().map((p,i)=>i+' '+p.sec+' | '+p.id+' '+p.name),
+ async upload(start,urls){const done=[];await capRange(start,urls.length,async(svg,name)=>{const u=urls[done.length];const fd=new FormData();fd.append('file',new Blob([svg],{type:'image/svg+xml'}),name+'.svg');let ok='?';try{const r=await fetch(u,{method:'POST',body:fd});ok=r.status}catch(e){try{await fetch(u,{method:'POST',body:fd,mode:'no-cors'});ok='opaque'}catch(e2){ok='fail:'+e2.message}}done.push(name+' → '+ok)});return done}};
 
 /* ===== 사용자 동작 ===== */
 function go(app,opt={}){S.app=app;Object.assign(app==='map'?S.map:S.talk,opt);render()}
