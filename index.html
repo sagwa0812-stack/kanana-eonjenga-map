@@ -296,6 +296,252 @@ body.control .panel{flex:1;max-width:none;position:static;transform:none}
 .kpin span{font-size:11px;font-weight:700;background:#fff;border-radius:6px;padding:1px 6px;margin-top:2px;box-shadow:0 1px 3px rgba(0,0,0,.2);white-space:nowrap;font-family:'Noto Sans KR',sans-serif;color:#161618}
 .kpin.focus svg{transform:scale(1.3)}
 .kbadge{position:absolute;left:12px;bottom:12px;z-index:11;background:rgba(255,255,255,.92);border-radius:8px;padding:3px 8px;font-size:11px;color:#555}
+/* ===================== 실제 UI (Android 캡처 기준) 덮어쓰기 ===================== */
+:root{--kchat:#ABC0D1;--kred:#F4551E}
+body{font-family:"Noto Sans KR",system-ui,sans-serif}
+.phone{width:380px;height:800px;border-radius:40px;padding:10px;background:#111;box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 2px #2a2a2c}
+.screen{border-radius:30px;background:#fff}
+.status{height:30px;padding:0 18px 0 22px;font-size:13.5px;font-weight:600;position:relative;color:#222}
+.status .punch{position:absolute;left:50%;top:8px;width:12px;height:12px;border-radius:6px;background:#111;transform:translateX(-50%)}
+.status .ic{gap:4px}
+.status .batt{background:#333;color:#fff;font-size:9.5px;font-weight:800;border-radius:6px;padding:0 4px;line-height:13px;min-width:20px;text-align:center}
+.navbar{height:44px;flex:none;display:flex;justify-content:space-around;align-items:center;padding:0 40px;position:relative;z-index:62;color:#555}
+.navbar button{width:60px;height:40px;display:grid;place-items:center}
+.navbar .nmic{position:absolute;left:14px;color:#666}
+.homebar,.homebarHit{display:none}
+/* 홈 */
+.home{flex:1;background:linear-gradient(170deg,#9fb8cc,#dccfc2 70%,#c9b5a7);padding:30px 18px;display:flex;flex-direction:column;gap:40px}
+.home .clock{color:#fff;font-size:54px;font-weight:300;line-height:1;text-shadow:0 1px 6px rgba(0,0,0,.15);padding-left:8px}
+.home .clock small{display:block;font-size:15px;font-weight:500;margin-top:8px}
+.hgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 6px;margin-top:auto;margin-bottom:20px}
+.appIcon{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.appIcon .aI{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.appIcon svg{filter:drop-shadow(0 2px 4px rgba(0,0,0,.15))}
+.appIcon.faded{opacity:.85}
+/* 카카오톡 공통 */
+.kHead{height:56px;padding:0 16px 0 18px;gap:18px}
+.kHead h1{font-size:22px;font-weight:800;letter-spacing:-.4px}
+.kHead .icons{gap:18px;align-items:center;color:#191919}
+.rdot{position:relative;display:inline-flex}.rdot::after{content:"";position:absolute;right:-1px;top:-1px;width:5px;height:5px;border-radius:3px;background:var(--kred)}
+.pills{gap:8px;padding:2px 16px 12px}
+.pill{height:38px;border-radius:19px;border:1px solid #E1E1E1;padding:0 15px;font-size:15px;font-weight:700;gap:6px;color:#191919;background:#fff}
+.pill.on{background:#191919;color:#fff;border-color:#191919}
+.pill .unread{font-size:11px;line-height:18px}
+.rdot2{position:relative}.rdot2::after{content:"";position:absolute;right:9px;top:8px;width:5px;height:5px;border-radius:3px;background:var(--kred)}
+.kBanner{display:flex;align-items:center;gap:12px;margin:0 16px 8px;width:calc(100% - 32px);background:#F3F3F3;border-radius:14px;padding:12px 14px 12px 20px;text-align:left}
+.kBanner span{flex:1}.kBanner b{display:block;font-size:13.5px;font-weight:800}.kBanner small{display:block;font-size:11.5px;color:#777;margin-top:2px}
+.kBanner i{width:62px;height:46px;border-radius:8px;display:grid;place-items:center;flex:none}
+.ava{width:46px;height:46px;border-radius:18px;font-size:17px}
+.ava.sm{width:40px;height:40px;border-radius:15px;font-size:14px}
+.ava.xs{width:30px;height:30px;border-radius:11px;font-size:12px}
+.ava.grp{width:46px;height:46px}
+.ava.grp span{width:28px;height:28px;border-radius:11px}
+.row{padding:9px 16px 9px 18px;gap:13px}
+.row .nm{font-size:16px;font-weight:700;color:#191919;gap:4px}
+.row .nm small{font-size:15px;color:#A5A5A5;font-weight:500;margin-left:3px}
+.row .nm .me{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:9px;background:#5A5D64;color:#fff;font-size:9.5px;font-weight:800;margin-right:2px}
+.row .sub{font-size:13.5px;color:#8B8B8B;margin-top:3px}
+.row .rt{font-size:11.5px;color:#A0A0A0;gap:7px}
+.unread{background:var(--kred);min-width:20px;line-height:20px;font-size:11.5px}
+.tabbar{height:56px;background:#F9F9F9;border-top:0;padding:10px 0 0;align-items:flex-start}
+.tabbar button{width:56px}
+.tabbar .cnt{top:-7px;right:-4px;background:var(--kred);font-size:10.5px;line-height:17px;border-radius:9px;padding:0 6px}
+.tabbar .dot{top:0;right:14px;width:5px;height:5px;background:var(--kred)}
+/* 더보기 */
+.moreB{background:#F5F5F7}
+.moreB .pills{background:#fff;margin:0}
+.payBar{margin:0 16px 12px;background:#FEE500;border-radius:14px;height:56px;display:flex;align-items:center;gap:10px;padding:0 18px;font-size:14.5px}
+.payBar b{display:flex;align-items:center;gap:3px;font-size:16px;font-weight:900}
+.payBar em{font-style:normal;margin-left:auto;font-size:14px;padding-left:12px;border-left:1px solid rgba(0,0,0,.15)}
+.payBar em+em{margin-left:0}
+.mGrid{margin:0 16px 12px;background:#fff;border-radius:16px;padding:20px 8px 12px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px 0}
+.mGrid>div,.mGrid>button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:#222;position:relative}
+.mGrid i{width:34px;height:34px;display:grid;place-items:center;color:#333}
+.mGrid .nd::after{content:"";position:absolute;top:0;right:18px;width:5px;height:5px;border-radius:3px;background:var(--kred)}
+.mGrid .dots{grid-column:1/-1;flex-direction:row;justify-content:center;gap:4px}
+.mGrid .dots b{width:16px;height:5px;border-radius:3px;background:#222}.mGrid .dots i{width:5px;height:5px;border-radius:3px;background:#ccc}
+.eonMoreCard{margin:0 16px 12px;width:calc(100% - 32px);background:#fff;border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px;text-align:left}
+.eonMoreCard span{flex:1}.eonMoreCard b{font-size:14.5px;display:block}.eonMoreCard small{font-size:12px;color:#888}
+.eonMoreCard .new{font-style:normal;background:var(--kred);color:#fff;font-size:9.5px;border-radius:8px;padding:0 5px;margin-left:4px;vertical-align:middle}
+.adCard{margin:0 16px 16px;background:#fff;border-radius:16px;padding:14px}
+.adCard b{font-size:14px}.adTag{font-size:10px;border:1px solid #ccc;border-radius:8px;padding:0 6px;color:#999}
+.adRow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.adRow i{display:block;height:84px;border-radius:8px}.adRow b{font-size:13px}
+.nowG{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:4px 14px;align-content:start;background:#fff}
+.nowC{border-radius:14px;padding:14px;min-height:150px;border:1px solid #eee}.nowC b{display:block;font-size:15px;line-height:1.35}.nowC small{font-size:11.5px;color:#555}
+/* 채팅방 */
+.room,.roomHead{background:var(--kchat)}
+.roomHead{height:56px;padding:0 10px 0 12px;gap:14px}
+.roomHead .t{font-size:17.5px;font-weight:700;color:#191919;align-items:center;gap:6px}
+.roomHead .t small{font-size:16px;color:#5A6977;font-weight:500}
+.roomHead .icons{gap:16px;color:#191919}
+.eonBtn{width:30px;height:30px;border-radius:10px}
+.msgs{padding:2px 12px 10px}
+.dateSep{margin:16px 0 12px}.dateSep span{background:rgba(0,0,0,.1);color:#fff;font-size:12px;border-radius:14px;padding:5px 12px;display:inline-flex;align-items:center;gap:4px}
+.m{gap:8px;margin:5px 0}
+.m .who{font-size:12.5px;color:#3A4651;margin:0 0 5px 1px}
+.m .col{max-width:76%}
+.bub{border-radius:17px;padding:8px 12px;font-size:15px;line-height:1.48;color:#191919}
+.m.first:not(.me) .bub.txt,.m.me.first .bub.txt{border-radius:17px}
+.m.me .bub{background:#FEE500}
+.tm{font-size:11px;color:#55626E}.tm .r1{color:#E5B800}
+.bub.lk{background:none!important;padding:0;border-radius:18px;text-align:left}
+.mCard{background:#fff;border-radius:18px;width:252px;padding:13px 12px 0;color:#191919}
+.mcT{display:block;font-size:16px;font-weight:800;line-height:1.3}
+.mcStar{font-size:13px;color:#F4551E;margin-top:3px;font-weight:600}.mcStar span{letter-spacing:-1px}.mcStar em{font-style:normal;color:#777;font-weight:400}
+.mcA{font-size:13px;color:#777;margin-top:2px}
+.mcG{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:10px;border-radius:6px;overflow:hidden}
+.mcG i,.mcG span{display:block;height:76px;position:relative}
+.mcG span i{height:100%}.mcG span em{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:17px;background:rgba(0,0,0,.35)}
+.mcB{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.mcB span{background:#F0F0F0;border-radius:8px;height:38px;display:grid;place-items:center;font-size:14px}
+.mcF{display:flex;align-items:center;gap:6px;height:40px;font-size:13px;color:#333}.mcF span{flex:1}
+.shareC{width:32px;height:32px;border-radius:16px;background:rgba(255,255,255,.6);display:grid;place-items:center;flex:none;align-self:center;color:#333}
+.dock{background:var(--kchat);padding:0 12px 6px}
+.inputWrap{position:relative;flex:none;background:var(--kchat);padding:4px 10px 8px}
+.inputBar{background:#fff;border-radius:26px;height:50px;padding:0 7px 0 8px;gap:4px;position:static}
+.inputBar .ib{width:38px;height:38px;display:grid;place-items:center;color:#222;flex:none}
+.inputBar input{background:none;height:44px;padding:0 4px;font-size:16px;border-radius:0}
+.inputBar input::placeholder{color:#9A9A9A}
+.sendC{width:36px;height:36px;border-radius:18px;background:#FEE500;display:grid;place-items:center;flex:none;margin:0 2px}
+.aboveInput{left:10px;right:10px}
+/* 삼성 키보드 */
+.kb{flex:none;background:#E9ECF0;padding:4px 4px 6px;user-select:none}
+.kbTool{display:flex;justify-content:space-around;color:#555;height:36px;align-items:center}
+.kr{display:flex;gap:5px;margin:5px 0}
+.key{flex:1;height:40px;border-radius:7px;background:#fff;font-size:17px;color:#222;box-shadow:0 1px 0 rgba(0,0,0,.12);display:grid;place-items:center;padding:0}
+.key:active{background:#d9dde3}
+.key.fn{background:#CDD3DB;flex:1.35;font-size:15px}.key.fn.on{background:#8fb0f0;color:#fff}
+.key.sm{flex:1;font-size:15px}.key.fn small{font-size:9px}
+.key.space{flex:4;font-size:14px;color:#888}
+/* 서랍 */
+.drawer{position:absolute;inset:0;background:#F2F3F6;z-index:48;display:flex;flex-direction:column;animation:slideL .18s ease-out}
+@keyframes slideL{from{transform:translateX(40px);opacity:.6}to{transform:none;opacity:1}}
+.dHead{height:52px;display:flex;align-items:center;gap:18px;padding:0 16px 0 12px;color:#191919;flex:none}
+.dProf{display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 0 18px}
+.dProf .ava{width:76px;height:76px;border-radius:28px;font-size:28px}.dProf b{font-size:18px}
+.dCard{background:#fff;border-radius:16px;padding:6px 14px;margin-bottom:10px}
+.dRow{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;width:100%;text-align:left}
+.dRow i{width:24px;display:grid;place-items:center}
+.dThumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:2px 0 8px}.dThumbs i{height:56px;border-radius:6px}
+.dGrid{display:grid;grid-template-columns:1fr 1fr}
+.eonD{box-shadow:inset 0 0 0 1.5px #FFD2B0}
+.eonD .lock{margin-left:auto;display:inline-flex;align-items:center;gap:3px;font-size:11px;color:var(--acc);background:var(--peach);border-radius:8px;padding:2px 7px;font-weight:700}
+.dl{justify-content:space-between;color:#333;border-top:1px solid #f3f3f3}
+.sw{width:42px;height:24px;border-radius:12px;background:#D6D1CA;position:relative;flex:none;transition:background .15s}.sw i{position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:9px;background:#fff;transition:left .15s}
+.sw.on{background:var(--brand)}.sw.on i{left:21px}
+/* # 검색 */
+.hashS{background:#F2F3F5;padding:8px 0 20px;max-height:92%}
+.hsBar{margin:0 14px;background:#fff;border-radius:24px;height:46px;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:17px}
+.hsBar span{flex:1;font-weight:700}.hsBar b{font-size:19px}.hsBar button{color:#bbb}
+.hsTabs{display:flex;gap:22px;padding:14px 18px 0;font-size:15px;color:#888;border-bottom:1px solid #e3e3e3;background:#F2F3F5;overflow:hidden;white-space:nowrap}
+.hsTabs b{color:#191919;padding-bottom:9px;border-bottom:2px solid #191919}
+.hsCard{background:#fff;margin:12px;border-radius:14px;overflow:hidden}
+.hsH{display:flex;justify-content:space-between;padding:14px 16px 8px;font-size:15px}.hsH em{font-style:normal;color:#2F6FED}
+.hsMap{height:110px;background:linear-gradient(160deg,#EDEAE2,#E2E8DA);position:relative}
+.hsMap span{position:absolute;width:26px;height:30px;background:#2F6FED;color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center;border-radius:13px 13px 13px 2px;transform:rotate(-45deg)}
+.hsMap small{position:absolute;left:12px;bottom:6px;font-size:11px;font-weight:800;color:#333}
+.hsSort{display:flex;gap:8px;padding:12px 16px}.hsSort span{border:1px solid #ddd;border-radius:18px;padding:6px 14px;font-size:13.5px}.hsSort .on{border-color:#2F6FED;font-weight:800}
+.hsItem{display:flex;gap:10px;padding:10px 16px 6px;border-top:1px solid #f2f2f2}
+.hsItem b{font-size:16px;color:#2F6FED}.hsItem b em{font-style:normal}.hsItem small{color:#888;font-size:13px}
+.hsItem i{width:76px;height:76px;border-radius:8px;flex:none}
+.hsMeta{font-size:13px;color:#555;margin-top:3px}.hsMeta span{color:#F4551E}
+.hsShare{margin:4px 16px 12px;width:calc(100% - 32px);height:42px;border-radius:8px;background:#F0F0F0;font-weight:700;font-size:14.5px}
+/* 공유 시트 · 채팅방 선택 */
+.shareS{background:#F4F4F6;border-radius:24px;margin:0 8px 8px;width:calc(100% - 16px);padding:20px 16px 16px}
+.shareS h3{font-size:18px;margin:0 0 12px}
+.ssPrev{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 12px}.ssPrev small{flex:1;color:#888;font-size:12px}
+.ssRow{display:flex;gap:6px;padding:14px 0 4px;overflow-x:auto;border-top:1px solid #e6e6e6;margin-top:12px}
+.ssRow button{display:flex;flex-direction:column;align-items:center;gap:5px;width:62px;flex:none}.ssRow small{font-size:11.5px;color:#333;text-align:center;line-height:1.3}
+.ssA{position:relative}.ssA em{position:absolute;right:-4px;bottom:-2px;background:#FEE500;color:#3A1D1D;font-style:normal;font-size:7px;font-weight:900;border-radius:7px;padding:2px 3px}
+.ssApp{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;overflow:hidden}
+.pickS{padding:8px 18px 0;max-height:90%;display:flex;flex-direction:column}
+.psSearch{background:#F3F3F3;border-radius:12px;height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;color:#888;font-size:14px}
+.radio{width:24px;height:24px;border-radius:12px;border:1.5px solid #bbb;flex:none}.radio.on{border:7px solid #FEE500;background:#191919}
+.psFoot{position:sticky;bottom:0;background:#fff;padding:10px 0 16px}
+/* 카카오맵 */
+.mSearch{top:10px;left:10px;right:10px;height:48px;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.16);font-size:15.5px}
+.mSearch.on{display:flex;align-items:center;gap:10px}
+.mFloat{position:absolute;right:12px;top:72px;display:flex;flex-direction:column;gap:10px;z-index:10}
+.mFloat span,.mLoc{width:42px;height:42px;border-radius:21px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15);display:grid;place-items:center;color:#333}
+.mLoc{position:absolute;right:12px;bottom:16px;z-index:10}
+.mTab{height:58px;padding:6px 0 4px}
+.push{top:36px;border-radius:22px}
+@media(max-width:430px){.phone{width:100vw;height:100dvh;border-radius:0;padding:0}.screen{border-radius:0}.status .punch{display:none}}
+.dim{inset:30px 0 44px 0}
+.sheet{padding-bottom:18px}
+.handoff{inset:30px 0 44px 0}
+/* ===== 카카오맵 2차 ===== */
+.splash{flex:1;background:#FEE500;display:grid;place-items:center;animation:fade .15s}
+.mTop{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:8px;z-index:12}
+.mBar{flex:1;height:48px;background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.14);display:flex;align-items:center;gap:10px;padding:0 12px;color:#333}
+.mBar .qb{flex:1;display:flex;align-items:center;gap:8px;color:#A5A5A5;font-size:15.5px;text-align:left;height:100%}
+.mBar .q{flex:1;font-size:16px;color:#191919}
+.mBar.flat{box-shadow:none;border-radius:0;height:56px;flex:none}
+.mBar.flat input{flex:1;border:0;font-size:16px;outline:none;height:100%;background:none}
+.mRoute{width:48px;height:48px;border-radius:14px;background:#2F6BEB;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.14)}
+.mCats{position:absolute;top:66px;left:0;right:0;display:flex;gap:6px;padding:0 10px;overflow-x:auto;scrollbar-width:none;z-index:11}
+.mCats span{flex:none;height:30px;border-radius:15px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12);display:flex;align-items:center;gap:5px;padding:0 10px;font-size:12.5px;font-weight:600}
+.mCats i{width:12px;height:12px;border-radius:4px}
+.mSide{position:absolute;right:10px;top:108px;display:flex;flex-direction:column;gap:8px;z-index:11}
+.mSide span,.mLoc2{width:40px;height:40px;border-radius:20px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15);display:grid;place-items:center;color:#333}
+.mLoc2{position:absolute;right:10px;bottom:250px;z-index:11}
+.mNav{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:4px;background:rgba(255,255,255,.96);border-radius:30px;padding:6px 10px;box-shadow:0 4px 18px rgba(0,0,0,.18);z-index:30}
+.mNav button{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;color:#191919;position:relative}
+.mNav button.on{background:#EEF0F3}
+.mNav .nb{position:absolute;top:2px;right:2px;background:var(--brand);color:#fff;font-size:9px;font-weight:800;border-radius:8px;padding:0 4px;line-height:14px}
+.grab2{width:36px;height:4px;border-radius:2px;background:#D9D9D9;margin:8px auto 6px}
+.mHome,.mList,.mPeek{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.08);z-index:20}
+.mHome{padding:0 14px 80px}
+.mhRow{display:flex;align-items:center;gap:10px;font-size:14px;padding:6px 0 10px}.mhRow b{flex:1}.g{color:#777}.mhRow .g{display:flex;align-items:center;gap:2px;font-size:13px}
+.mhCard{display:flex;align-items:center;gap:10px;border:1px solid #eee;border-radius:14px;padding:12px 14px;margin-bottom:8px;width:100%;text-align:left}
+.mhCard div{flex:1}.mhCard b{display:block;font-size:14.5px}.mhCard span{font-size:12.5px;color:#666}
+.mhCard em{font-style:normal;background:#2F6BEB;color:#fff;border-radius:16px;padding:5px 12px;font-size:12.5px;font-weight:700}
+.mhCard.eon{background:var(--peach);border-color:#FFD9BD}
+.mPeek{padding:0 14px 12px;border-radius:20px;left:8px;right:8px;bottom:8px}
+.pkX{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:15px;display:grid;place-items:center;color:#333}
+.pkBody{display:block;width:100%;text-align:left}
+.pkT b{font-size:17px;font-weight:800}.pkT small{font-size:12px;color:#888;margin-left:4px}
+.pkM{font-size:13px;margin-top:3px;color:#191919}.pkM.g{color:#777}
+.rt{color:#E5483D}.mstars{color:#E5483D;letter-spacing:-1.5px;font-size:12px}
+.pkEon{display:inline-flex;align-items:center;gap:5px;background:var(--peach);color:var(--acc);font-size:12px;font-weight:700;border-radius:8px;padding:3px 8px;margin-top:6px}
+.pkPh{display:flex;gap:4px;margin-top:10px;overflow:hidden}.pkPh i{flex:0 0 31%;height:96px;border-radius:8px}
+.mAct{display:flex;align-items:center;gap:8px;padding-top:12px}
+.mAct button{width:38px;height:38px;border-radius:19px;background:#EEF3FD;display:grid;place-items:center;color:#2F6BEB}
+.mAct .go{width:auto;padding:0 16px;border-radius:20px;background:#2F6BEB;color:#fff;font-weight:700;font-size:14px;height:40px}
+.mAct.sm{padding:8px 0 0}.mAct.sm button{width:32px;height:32px}
+.mList{max-height:52%;display:flex;flex-direction:column;padding:0 14px 70px}
+.mList.static{position:relative;flex:1;max-height:none;margin-top:-16px;padding-bottom:10px;min-height:0}
+.mList .fchips{padding:6px 0}
+.mlHead{display:flex;align-items:center;gap:6px;padding:4px 0}.mlHead b{font-size:16px}.mlHead .lock{margin-left:auto;font-size:11px;color:var(--acc);background:var(--peach);border-radius:8px;padding:2px 7px;font-weight:700;display:inline-flex;gap:3px;align-items:center}
+.rItem{padding:10px 0;border-bottom:1px solid #f2f2f2}.rItem b{font-size:15.5px}.rItem small{color:#888;font-size:12px}
+.mSrch{flex:1;display:flex;flex-direction:column;min-height:0;background:#fff}
+.sHome{display:flex;gap:12px;align-items:center;padding:10px 16px;font-size:13px;border-bottom:8px solid #F5F5F7}.sHome span{display:flex;align-items:center;gap:3px}.sHome em{margin-left:auto;font-style:normal;font-size:11.5px;border:1px solid #ddd;border-radius:10px;padding:1px 8px;color:#777}
+.sTabs{display:flex;gap:6px;padding:12px 16px 4px}.sTabs b,.sTabs span{border-radius:16px;padding:5px 12px;font-size:13px;border:1px solid #e2e2e2}.sTabs b{background:#191919;color:#fff;border-color:#191919}
+.sRow{display:flex;align-items:center;gap:12px;padding:12px 16px;width:100%;text-align:left;color:#666}.sRow span{flex:1;color:#191919}.sRow b{display:block;font-size:15px}.sRow small{display:block;font-size:12px;color:#888}.sRow em{font-style:normal;font-size:11.5px;color:#aaa}
+.pDet{flex:1;display:flex;flex-direction:column;min-height:0;background:#fff;position:relative}
+.pdX{position:absolute;right:14px;top:12px;z-index:5;width:32px;height:32px;border-radius:16px;background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center}
+.pdPh{display:flex;gap:6px;padding:12px 0 0 12px;overflow:hidden}.pdPh i{flex:0 0 74%;height:230px;border-radius:14px}
+.pDet .info h2{font-size:20px}.pDet .info h2 small{font-size:12px;color:#888;font-weight:500}
+.pTabs2{display:flex;border-bottom:1px solid #eee;padding:0 6px}.pTabs2 button{flex:1;height:44px;font-size:14.5px;color:#666}.pTabs2 button.on{color:#191919;font-weight:800;box-shadow:inset 0 -2px 0 #191919}
+.pInfo{padding:10px 16px;display:flex;flex-direction:column;gap:12px;font-size:14px}.pInfo>div{display:flex;gap:10px;align-items:center;color:#191919}.pInfo>div svg{color:#999;flex:none}.pInfo em{font-style:normal;color:#888;font-size:12.5px;margin-left:4px}
+.pEdit{display:flex;gap:6px;align-items:center;color:#2F6BEB;font-size:13.5px;padding:10px 16px 20px}
+.pDet .mAct{padding:10px 14px 12px;border-top:1px solid #f0f0f0;background:#fff}
+.gRow{display:flex;align-items:center;gap:12px;padding:12px 0;width:100%;text-align:left;border-bottom:1px solid #f4f4f4}.gRow .mid{flex:1}.gRow b{font-size:15px;display:block}.gRow small{font-size:12px;color:#888}
+.gStar{width:28px;height:28px;border-radius:14px;background:#EFEDFF;display:grid;place-items:center;flex:none}
+.gEon{width:28px;height:28px;border-radius:14px;background:var(--peach);display:grid;place-items:center;flex:none}.gEon.sm{width:24px;height:24px}
+.gHead{display:flex;align-items:flex-start;gap:10px;padding:2px 0 6px}.gHead div{flex:1}.gHead b{font-size:20px;font-weight:800;display:block}.gHead small{font-size:12px;color:#666;display:inline-flex;gap:3px;align-items:center}
+.gPlace{padding:12px 0;border-bottom:1px solid #f2f2f2}.gPlace.hl{background:#FFF6EE}
+.gpT{display:flex;gap:6px;align-items:flex-start}.gpT .mid{flex:1}.gpT b{font-size:15px}.gpT small{font-size:12px;color:#888}
+.mShare{padding:8px 16px 0;max-height:80%;display:flex;flex-direction:column}
+.msList{overflow-y:auto;flex:1}
+.mRadio{width:22px;height:22px;border-radius:11px;border:1.5px solid #999;flex:none}.mRadio.on{background:#2F6BEB;border-color:#2F6BEB;box-shadow:inset 0 0 0 4px #2F6BEB}
+.mRadio.on::after{content:"✓";color:#fff;font-size:13px;display:grid;place-items:center;height:100%}
+.msApps{display:flex;gap:18px;padding:12px 0 14px;border-top:1px solid #eee}.msApps span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px}.msApps i{width:44px;height:44px;border-radius:22px;background:#F2F2F2;display:grid;place-items:center}
+.mSend{margin:10px 0 14px;height:48px;border-radius:12px;background:#2F6BEB;color:#fff;font-weight:800;font-size:15px}
+.setRow{display:flex;align-items:center;gap:14px;padding:13px 20px;font-size:15.5px;width:100%;text-align:left}.setRow i{width:24px;display:grid;place-items:center;color:#333}
+.kRow{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #f2f2f2;width:100%;text-align:left}.kRow .mid{flex:1}.kRow b{font-size:15px;display:block}.kRow small{font-size:12px;color:#888}
+.kRow.eon{background:var(--peach);border-radius:14px;padding:12px;border:0;margin-bottom:6px}.kRow .new{font-style:normal;background:var(--kred);color:#fff;font-size:9.5px;border-radius:8px;padding:0 5px}
+.fUpd{display:flex;gap:14px;padding:6px 18px 10px}.fUpd span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px}.fMore{width:46px;height:46px;border-radius:23px;border:1px solid #ddd;display:grid;place-items:center}
+.otherBn{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.95);border-radius:22px;padding:6px 12px 6px 6px;box-shadow:0 2px 8px rgba(0,0,0,.12);font-size:13px;text-align:left}.otherBn span{color:#555;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:1}
 
 .cwrap{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 60px;font-size:14px}
 .chead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;border:2px dashed #C9C2B8;border-bottom:0;border-radius:16px 16px 0 0;padding:18px 20px;background:#FBFAF8}
@@ -317,6 +563,8 @@ body.control .panel{flex:1;max-width:none;position:static;transform:none}
 <div class="stage"><div class="phoneWrap"><div class="phone"><div class="screen" id="screen"></div></div></div><aside class="panel" id="panel" aria-label="진행자 조작반"></aside></div>
 <button class="fab" data-act="pPanel" aria-label="조작반 열기">조작반</button>
 <div id="comps" class="comps" hidden></div>
+<script>/*! hangul-js 2019-11-01 */
+!function(){"use strict";function a(a){for(var b=a.length,c={0:0},d=0;d<b;d++)a[d]&&(c[a[d].charCodeAt(0)]=d);return c}function b(a){for(var b,c,d=a.length,e={},f=0;f<d;f++)b=a[f][0].charCodeAt(0),c=a[f][1].charCodeAt(0),void 0===e[b]&&(e[b]={}),e[b][c]=a[f][2].charCodeAt(0);return e}function c(a){return void 0!==k[a]}function d(a){return void 0!==l[a]}function e(a){return void 0!==m[a]}function f(a){return void 0!==n[a]}function g(a){return 44032<=a&&a<=55203}function h(a,b){return!(!p[a]||!p[a][b])&&p[a][b]}function i(a,b){return!(!o[a]||!o[a][b])&&o[a][b]}function j(a){this.string=a,this.disassembled=A(a).join("")}var k,l,m,n,o,p,q=["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"],r=["ㅏ","ㅐ","ㅑ","ㅒ","ㅓ","ㅔ","ㅕ","ㅖ","ㅗ",["ㅗ","ㅏ"],["ㅗ","ㅐ"],["ㅗ","ㅣ"],"ㅛ","ㅜ",["ㅜ","ㅓ"],["ㅜ","ㅔ"],["ㅜ","ㅣ"],"ㅠ","ㅡ",["ㅡ","ㅣ"],"ㅣ"],s=["","ㄱ","ㄲ",["ㄱ","ㅅ"],"ㄴ",["ㄴ","ㅈ"],["ㄴ","ㅎ"],"ㄷ","ㄹ",["ㄹ","ㄱ"],["ㄹ","ㅁ"],["ㄹ","ㅂ"],["ㄹ","ㅅ"],["ㄹ","ㅌ"],["ㄹ","ㅍ"],["ㄹ","ㅎ"],"ㅁ","ㅂ",["ㅂ","ㅅ"],"ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"],t=44032,u=["ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄸ","ㄹ","ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ","ㅂ","ㅃ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"],v=["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"],w=["ㅏ","ㅐ","ㅑ","ㅒ","ㅓ","ㅔ","ㅕ","ㅖ","ㅗ","ㅘ","ㅙ","ㅚ","ㅛ","ㅜ","ㅝ","ㅞ","ㅟ","ㅠ","ㅡ","ㅢ","ㅣ"],x=["","ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄹ","ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ","ㅂ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"],y=[["ㄱ","ㅅ","ㄳ"],["ㄴ","ㅈ","ㄵ"],["ㄴ","ㅎ","ㄶ"],["ㄹ","ㄱ","ㄺ"],["ㄹ","ㅁ","ㄻ"],["ㄹ","ㅂ","ㄼ"],["ㄹ","ㅅ","ㄽ"],["ㄹ","ㅌ","ㄾ"],["ㄹ","ㅍ","ㄿ"],["ㄹ","ㅎ","ㅀ"],["ㅂ","ㅅ","ㅄ"]],z=[["ㅗ","ㅏ","ㅘ"],["ㅗ","ㅐ","ㅙ"],["ㅗ","ㅣ","ㅚ"],["ㅜ","ㅓ","ㅝ"],["ㅜ","ㅔ","ㅞ"],["ㅜ","ㅣ","ㅟ"],["ㅡ","ㅣ","ㅢ"]];k=a(u),l=a(v),m=a(w),n=a(x),o=b(y),p=b(z);var A=function(a,b){if(null===a)throw new Error("Arguments cannot be null");"object"==typeof a&&(a=a.join(""));for(var f,h,i,j,k,o=[],p=a.length,u=0;u<p;u++){var v=[];j=a.charCodeAt(u),g(j)?(j-=t,i=j%28,h=(j-i)/28%21,f=parseInt((j-i)/28/21),v.push(q[f]),"object"==typeof r[h]?v=v.concat(r[h]):v.push(r[h]),i>0&&("object"==typeof s[i]?v=v.concat(s[i]):v.push(s[i]))):c(j)?(k=d(j)?q[l[j]]:s[n[j]],"string"==typeof k?v.push(k):v=v.concat(k)):e(j)?(k=r[m[j]],"string"==typeof k?v.push(k):v=v.concat(k)):v.push(a.charAt(u)),b?o.push(v):o=o.concat(v)}return o},B=function(a){return"string"!=typeof a?"":(a=A(a),a.join(""))},C=function(a){function b(b){var c,f,g,k,o=0,r="";if(q=!1,!(p+1>b))for(var s=1;;s++){if(1===s){if(c=a[p+s].charCodeAt(0),e(c))return p+s+1<=b&&e(f=a[p+s+1].charCodeAt(0))?(j.push(String.fromCharCode(h(c,f))),void(p=b)):(j.push(a[p+s]),void(p=b));if(!d(c))return j.push(a[p+s]),void(p=b);r=a[p+s]}else if(2===s){if(f=a[p+s].charCodeAt(0),d(f))return c=i(c,f),r=String.fromCharCode(c),j.push(r),void(p=b);r=String.fromCharCode(28*(21*l[c]+m[f])+t)}else 3===s?(g=a[p+s].charCodeAt(0),h(f,g)?f=h(f,g):o=g,r=String.fromCharCode(28*(21*l[c]+m[f])+n[o]+t)):4===s?(k=a[p+s].charCodeAt(0),o=i(o,k)?i(o,k):k,r=String.fromCharCode(28*(21*l[c]+m[f])+n[o]+t)):5===s&&(k=a[p+s].charCodeAt(0),o=i(o,k),r=String.fromCharCode(28*(21*l[c]+m[f])+n[o]+t));if(p+s>=b)return j.push(r),void(p=b)}}"string"==typeof a&&(a=A(a));for(var c,g,j=[],k=a.length,o=0,p=-1,q=!1,r=0;r<k;r++)c=a[r].charCodeAt(0),d(c)||e(c)||f(c)?(0===o?d(c)?o=1:e(c)&&(o=4):1==o?e(c)?o=2:i(g,c)?o=5:b(r-1):2==o?f(c)?o=3:e(c)?h(g,c)||(b(r-1),o=4):(b(r-1),o=1):3==o?f(c)?!q&&i(g,c)?q=!0:(b(r-1),o=1):d(c)?(b(r-1),o=1):e(c)&&(b(r-2),o=2):4==o?e(c)?h(g,c)?(b(r),o=0):b(r-1):(b(r-1),o=1):5==o&&(e(c)?(b(r-2),o=2):(b(r-1),o=1)),g=c):(b(r-1),b(r),o=0);return b(r-1),j.join("")},D=function(a,b){var c=A(a).join(""),d=A(b).join("");return c.indexOf(d)},E=function(a,b){function c(a){for(var b=0,c=0;b<h.length;++b)if(c+=h[b].length,a<c)return b}function d(a){for(var b=0,c=0;b<h.length;++b)if(c+=h[b].length,a+g.length<=c)return b}var e,f=A(a).join(""),g=A(b).join(""),h=A(a,!0),i=new RegExp(g,"gi"),j=[];if(!b.length)return[];for(;e=i.exec(f);)j.push(e.index);return j.map(function(a){return[c(a),d(a)]})};j.prototype.search=function(a){return A(a).join("").indexOf(this.disassembled)};var F=function(a){"object"==typeof a&&(a=a.join(""));var b=a.charCodeAt(a.length-1);if(g(b)){b-=t;if(b%28>0)return!0}else if(c(b))return!0;return!1},G=function(a,b){return A(a).pop()===b},H={disassemble:A,d:A,disassembleToString:B,ds:B,assemble:C,a:C,search:D,rangeSearch:E,Searcher:j,endsWithConsonant:F,endsWith:G,isHangul:function(a){return"string"==typeof a&&(a=a.charCodeAt(0)),g(a)},isComplete:function(a){return"string"==typeof a&&(a=a.charCodeAt(0)),g(a)},isConsonant:function(a){return"string"==typeof a&&(a=a.charCodeAt(0)),c(a)},isVowel:function(a){return"string"==typeof a&&(a=a.charCodeAt(0)),e(a)},isCho:function(a){return"string"==typeof a&&(a=a.charCodeAt(0)),d(a)},isJong:function(a){return"string"==typeof a&&(a=a.charCodeAt(0)),f(a)},isHangulAll:function(a){if("string"!=typeof a)return!1;for(var b=0;b<a.length;b++)if(!g(a.charCodeAt(b)))return!1;return!0},isCompleteAll:function(a){if("string"!=typeof a)return!1;for(var b=0;b<a.length;b++)if(!g(a.charCodeAt(b)))return!1;return!0},isConsonantAll:function(a){if("string"!=typeof a)return!1;for(var b=0;b<a.length;b++)if(!c(a.charCodeAt(b)))return!1;return!0},isVowelAll:function(a){if("string"!=typeof a)return!1;for(var b=0;b<a.length;b++)if(!e(a.charCodeAt(b)))return!1;return!0},isChoAll:function(a){if("string"!=typeof a)return!1;for(var b=0;b<a.length;b++)if(!d(a.charCodeAt(b)))return!1;return!0},isJongAll:function(a){if("string"!=typeof a)return!1;for(var b=0;b<a.length;b++)if(!f(a.charCodeAt(b)))return!1;return!0}};"function"==typeof define&&define.amd?define(function(){return H}):"undefined"!=typeof module?module.exports=H:window.Hangul=H}();</script>
 <script>(()=>{
 /* ===== 시드 데이터 (시안 표기 그대로의 가상 장소 · 실제 카카오 로컬 API 응답 필드명과 맞춤) ===== */
 const PLACES = {
@@ -456,6 +704,7 @@ function addMsg(chatId,m,opt={}){
  const viewing=S.app==='talk'&&S.talk.view==='room'&&S.talk.chatId===chatId;
  if(m.a!=='나'&&!viewing)c.unread=(c.unread||0)+1;
  if(viewing)S.ui.scrollBottom=true;
+ if(m.a!=='나'&&!viewing&&S.app==='talk'&&S.talk.view==='room'&&chatId!=='kanana'){S.ui.banner={chatId,name:c.name,who:m.a,text:m.link?'장소를 공유했어요':m.t};const bn=S.ui.banner;setTimeout(()=>{if(S.ui.banner===bn){S.ui.banner=null;render()}},3500)}
  log(m.a==='나'?'tap':'woz',`${c.name}: ${m.a} → ${m.link?'[링크] '+P(m.link).place_name:m.t}`);
  if(!m.sys)schedule(chatId,msg);
  render();
@@ -856,7 +1105,7 @@ function render(){
  else if(S.app==='talk')h+=talkApp();
  else h+=mapApp();
  h+=overlays();
- h+=`<div class="homebar"></div><button class="homebarHit" data-act="goHome" aria-label="홈 화면"></button>`;
+ h+=navBar();
  scr.innerHTML=h;
  try{kmapAfterRender()}catch(e){console.warn(e)}
  scr.querySelectorAll('[data-sk]').forEach(e=>{if(sc[e.dataset.sk]!=null)e.scrollTop=sc[e.dataset.sk]});
@@ -868,89 +1117,16 @@ function render(){
  panelRender&&panelRender();
  syncOut&&syncOut();
 }
-function statusBar(){const d=D(S.clock);const dark=S.app==='talk'&&S.talk.view==='room';return `<div class="status" style="${dark?'background:var(--kchat)':S.app==='home'?'background:#c9d6df':''}"><span>${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}</span><span class="ic"><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#111"/><rect x="5" y="5" width="3" height="6" rx="1" fill="#111"/><rect x="10" y="2.5" width="3" height="8.5" rx="1" fill="#111"/><rect x="15" y="0" width="3" height="11" rx="1" fill="#111"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="#111" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="1.5" fill="#111"/><rect x="23" y="4" width="1.6" height="4" rx=".8" fill="#111" opacity=".4"/></svg></span></div>`}
-function homeScreen(){
- const apps=[['카카오톡','talk','#FEE500',`<svg width="36" height="36" viewBox="0 0 24 24"><path d="M12 4C7 4 3 7.2 3 11.1c0 2.5 1.7 4.7 4.2 6l-1 3.6 4.1-2.7c.6.1 1.1.1 1.7.1 5 0 9-3.2 9-7S17 4 12 4z" fill="#3A1D1D"/></svg>`],
-  ['카카오맵','map','#fff',`<svg width="40" height="40" viewBox="0 0 24 24"><path d="M12 2.5c-4 0-7 3-7 6.9 0 4.9 7 12.1 7 12.1s7-7.2 7-12.1c0-3.9-3-6.9-7-6.9z" fill="#258FFF"/><circle cx="12" cy="9.4" r="3" fill="#FEE500"/></svg>`],
-  ['카카오T','x','#FAE100',''],['사진','x','#fff',''],['카메라','x','#555',''],['설정','x','#8E8E93',''],['캘린더','x','#fff',''],['메모','x','#FFD60A','']];
- return `<div class="home">${apps.map(a=>`<button class="appIcon ${a[1]==='x'?'dim':''}" ${a[1]!=='x'?`data-act="openApp" data-app="${a[1]}"`:''}><i style="background:${a[2]}">${a[3]}</i>${a[0]}</button>`).join('')}</div>`;
-}
 /* ---------- 카카오톡 ---------- */
-function talkApp(){
- const v=S.talk.view;
- if(v==='room')return roomView();
- if(v==='onb')return onbView();
- if(v==='eonHome')return eonHome();
- if(v==='eonSet')return eonSettings();
- let body='';
- if(S.talk.tab==='chats')body=chatList();
- else if(S.talk.tab==='friends')body=friends();
- else if(S.talk.tab==='more')body=more();
- else body=`<div class="kHead"><h1>${S.talk.tab==='now'?'지금':'쇼핑'}</h1></div><div class="empty">이 탭은 프로토타입 범위 밖이에요.</div>`;
- const tot=Object.values(S.chats).reduce((a,c)=>a+(c.unread||0),0);
- const t=(k,ic,extra='')=>`<button class="${S.talk.tab===k?'on':''}" data-act="tab" data-tab="${k}" aria-label="${k}">${ic}${extra}</button>`;
- return `<div class="app">${body}<div class="tabbar">${t('friends',IC.person())}${t('chats',IC.chat(),tot?`<span class="cnt">${tot}</span>`:'')}${t('now',IC.now())}${t('shop',IC.bag(),'<span class="dot"></span>')}${t('more',IC.dots(),!S.set.onboarded?'<span class="dot"></span>':'')}</div></div>`;
-}
 function lastMsg(c){const m=c.msgs[c.msgs.length-1];if(!m)return {t:'',ts:0};return {t:m.link?P(m.link).place_name:m.t,ts:m.ts}}
 function fmtList(ts){if(!ts)return '';const d=D(ts),n=D(S.clock);if(d.toDateString()===n.toDateString())return hm(ts);const y=new Date(n);y.setDate(n.getDate()-1);if(d.toDateString()===y.toDateString())return '어제';return (d.getMonth()+1)+'월 '+d.getDate()+'일'}
-function chatList(){
- const list=Object.values(S.chats).filter(c=>!c.hidden).sort((a,b)=>lastMsg(b).ts-lastMsg(a).ts);
- const tot=list.reduce((a,c)=>a+(c.unread||0),0);
- const rows=list.map(c=>{const l=lastMsg(c);const n=c.type==='group'?(c.count||c.members.length+1):'';
-  return `<button class="row" data-act="openChat" data-id="${c.id}">${chatAva(c)}<div class="mid"><div class="nm">${c.type==='self'?'<span class="eonMark" style="background:#55585f;color:#fff;font-size:10px">나</span>':''}${esc(c.name)} ${n?`<small>${n}</small>`:''}${c.on&&S.set.onboarded?`<span class="eonMark" title="카나나 언젠가 켜짐">${sym(13)}</span>`:''}</div><div class="sub">${esc(l.t||'')}</div></div><div class="rt">${fmtList(l.ts)}${c.unread?`<span class="unread">${c.unread}</span>`:''}</div></button>`}).join('');
- const coach=S.ui.coach==='list'?`<div class="coach" style="top:150px;left:60px">고른 대화방에 <b>언젠가 아이콘</b>이 붙었어요.<br>대화방 오른쪽 위 로고로 언제든 켜고 끌 수 있어요.<br><button data-act="coachOff">알겠어요</button></div>`:'';
- return `<div class="kHead"><h1>채팅</h1><div class="icons">${IC.search()}${IC.newchat()}${IC.gear()}</div></div>
- <div class="pills"><span class="pill on">전체</span><span class="pill">${IC.chat(16)}<span class="unread" style="font-size:10px">${tot}</span></span><span class="pill" style="color:#4CAF50">${sv('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',16)}</span><span class="pill">${IC.menu(16)}</span></div>
- <div class="body" data-sk="list">${rows}</div>${coach}`;
-}
-function friends(){
- const fs=['민지','지윤','수아','하린','수현','하준','민호','지민'];
- return `<div class="kHead"><h1>친구</h1><div class="icons">${IC.search()}${IC.gear()}</div></div><div class="body"><div class="row">${ava('나')}<div class="mid"><div class="nm">지은</div><div class="sub">대학원생 · 상태메시지</div></div></div><div class="secT">친구 ${fs.length}</div>${fs.map(f=>`<div class="row">${ava(f,'sm')}<div class="mid"><div class="nm">${f}</div></div></div>`).join('')}</div>`;
-}
-function more(){
- const saved=S.ctx.filter(k=>k.stage!=='다녀옴').length,done=S.ctx.filter(k=>k.stage==='다녀옴').length;
- return `<div class="kHead"><h1>더보기</h1><div class="icons">${IC.search()}${IC.gear()}</div></div><div class="body">
- <div class="row">${ava('나')}<div class="mid"><div class="nm">지은</div><div class="sub">카카오계정 · 내 정보 관리</div></div></div>
- <div class="grid4">${[['메일',IC.mail()],['캘린더',IC.cal()],['서랍',IC.box()],['지갑',IC.wallet()],['선물하기',IC.gift()],['이모티콘',IC.emo()],['쇼핑',IC.bag(24)],['전체',IC.dots(24)]].map(x=>`<div><i>${x[1]}</i>${x[0]}</div>`).join('')}</div>
- <div style="height:8px;background:#f6f6f6"></div>
- <div class="secT">AI</div>
- <button class="row" data-act="openEon">${sym(44,'tile')}<div class="mid"><div class="nm">카나나 언젠가 ${!S.set.onboarded?'<span class="unread" style="font-size:9.5px;min-width:0">NEW</span>':''}</div><div class="sub">${S.set.onboarded?`가고 싶은 곳 ${saved} · 다녀온 곳 ${done} · ${PRESET_NAME[S.set.preset]}`:'대화 속 ‘언젠가 가자’던 곳을 담아 두고 떠올려 줘요'}</div></div>${IC.chev()}</button>
- <div class="row"><span class="ava" style="background:var(--grad)">${IC.chat(22)}</span><div class="mid"><div class="nm">카나나</div><div class="sub">AI 메이트와 대화</div></div></div>
- </div>`;
-}
-function roomView(){
- const c=chatOf(S.talk.chatId);const el=eligible(c);
- const n=c.type==='group'?(c.count||c.members.length+1):'';
- const state=!S.set.onboarded||!el?'na':c.on?'on':'off';
- const logo=c.id==='kanana'?'':`<button class="eonBtn ${state}" data-act="eonToggle" aria-label="카나나 언젠가 ${state==='on'?'켜짐':state==='off'?'꺼짐':'사용할 수 없음'}">${sym(20,state==='on'?'solid':'gray')}</button>`;
- const dock=S.dock[c.id];
- let badge='';
- if(dock&&dock.kind==='q2'&&dock.badge&&!dock.open)badge=`<button class="slimBadge" data-act="dockOpen">${sym(14)}<span>${withName(c)}과 저장한 곳 <b>${dock.ids.length}</b></span><span style="margin-left:auto">${IC.chev()}</span></button>`;
- if(dock&&dock.kind==='q3'&&!dock.open)badge=`<button class="slimBadge" data-act="dockOpen">${sym(14)}<span>한 달 전에 저장한 곳이 있어요</span><span style="margin-left:auto">${IC.chev()}</span></button>`;
- let prevDay='';
- const msgs=c.msgs.map((m,i)=>{
-  const day=D(m.ts).toDateString();let sep='';if(day!==prevDay){sep=`<div class="dateSep"><span>${dateLong(m.ts)}</span></div>`;prevDay=day}
-  const p=c.msgs[i-1];const first=!p||p.a!==m.a||D(p.ts).toDateString()!==day||m.ts-p.ts>5*MIN;
-  const me=m.a==='나';const mk=S.marks[m.id]||{};
-  const inner=m.link?`<button class="lcard bub" data-act="linkTap" data-pid="${m.link}" data-mid="${m.id}" style="padding:0">${thumb(P(m.link))}<div class="tx"><b>${esc(P(m.link).place_name)}</b><span>${esc(P(m.link).cat)} · ${esc(P(m.link).address_name)}</span><em>place.map.kakao.com</em></div></button>`:`<div class="bub txt" data-mid="${m.id}">${esc(m.t).replace(/\n/g,'<br>')}</div>`;
-  const plus=mk.plus?`<button class="plusBtn ${mk.plus==='done'?'done':''}" data-act="plusTap" data-mid="${m.id}" aria-label="언젠가에 담기">${mk.plus==='done'?`<span style="color:var(--brand)">${IC.check(16)}</span>`:`<span style="color:var(--brand)">${IC.plus(16)}</span>`}</button>`:'';
-  const under=(mk.ai?`<div class="underTag">${IC.check(12)}AI가 담음 · ${esc(listName(c))}${lb()}</div>`:'')+(mk.warn?`<div class="underTag warn">${IC.warn(12)}민감할 수 있는 장소라 담지 않아요 · 나에게만 보여요</div>`:'');
-  const card=S.cards[c.id]&&S.cards[c.id].anchorId===m.id?inlineCard(c,S.cards[c.id]):'';
-  return `${sep}<div class="m ${me?'me':''} ${first?'first':''} ${S.ui.hl===m.id?'hl':''}" data-mid="${m.id}">${!me&&c.type!=='bot'?(first?ava(m.a,'sm'):'<span style="width:38px;flex:none"></span>'):!me?`<span class="ava sm" style="background:var(--grad)">${sym(20,'white')}</span>`:''}<div class="col">${!me&&first&&c.type!=='dm'?`<div class="who">${esc(m.a)}</div>`:''}<div class="line">${inner}${plus}<span class="tm">${me&&m.ts>S.clock-2*MIN?'<span class="r1">1</span>':''}${first||i===c.msgs.length-1?hm(m.ts):''}</span></div>${under}</div></div>${card}`;
- }).join('');
- const above=dockView(c);
- const t=S.ui.toast&&(S.ui.toast.chatId==null||S.ui.toast.chatId===c.id)?toastView():'';
- return `<div class="app room"><div class="roomHead"><button data-act="back" aria-label="뒤로">${IC.back()}</button><div class="t">${esc(c.name)} ${n?`<small>${n}</small>`:''}</div><div class="icons">${logo}${IC.search(22)}${IC.menu(22)}</div></div>${badge}
- <div class="body msgs" data-sk="room">${msgs}</div>
- <div class="dock" data-sk="dock">${above}</div><div class="inputBar"><div class="aboveInput">${t}</div><button aria-label="더하기">${IC.plus()}</button><input id="chatInput" placeholder="메시지 입력" autocomplete="off" value="${esc(S.talk.draft||'')}"><button aria-label="이모티콘">${IC.smile()}</button>${S.talk.draft?`<button class="send" data-act="sendMe">전송</button>`:`<span>${IC.hash()}</span>`}</div></div>`;
-}
 function inlineCard(c,cd){
  if(cd.kind==='q1'){const d=cd.draft,p=P(d.placeId);
   return `<div class="ecard">${head()}<div class="etitle">${esc(p.place_name)}, 언젠가 리스트에 담아 둘까요? ${tag(d.stage)}${lb()}</div><div class="ereason">${esc(d.reason)}</div><div class="btns"><button class="b pri" data-act="q1" data-v="save">담기</button><button class="b sec" data-act="q1" data-v="later">나중에</button><button class="b ter" data-act="q1" data-v="no">안 담기</button></div></div>`}
  if(cd.kind==='dup'){const k=S.ctx.find(x=>x.id===cd.ctxId);const p=P(k.placeId);
-  return `<div class="ecard">${head()}<div class="etitle">이미 담아 둔 ${esc(p.place_name)}예요 ${tag(k.stage)}</div><div class="ereason">${md(k.createdAt)} ${esc(listName(c))}에 담음 · 새로 저장하지 않았어요</div><div class="btns"><button class="b sec" data-act="toMap" data-pid="${p.id}" data-ctx="${k.id}">카카오맵에서 보기</button><button class="b ter" data-act="cardClose">닫기</button></div></div>`}
+  return `<div class="ecard">${head()}<div class="etitle">이미 담아 둔 ${esc(p.place_name)}${jong(p.place_name)?'이에요':'예요'} ${tag(k.stage)}</div><div class="ereason">${md(k.createdAt)} ${esc(listName(c))}에 담음 · 새로 저장하지 않았어요</div><div class="btns"><button class="b sec" data-act="toMap" data-pid="${p.id}" data-ctx="${k.id}">카카오맵에서 보기</button><button class="b ter" data-act="cardClose">닫기</button></div></div>`}
  if(cd.kind==='together'){const p=P(cd.draft.placeId);const o=chatOf(cd.otherChat);
-  return `<div class="ecard">${head()}<div class="etitle">이미 담아 둔 ${esc(p.place_name)}이에요. ${esc(withName(c))}과의 대화에도 표시할까요?</div><div class="ereason">${esc(listName(o))}에 있음 · ${esc(cd.draft.reason)}</div><div class="btns"><button class="b pri" data-act="q1" data-v="save">함께 표시</button><button class="b ter" data-act="q1" data-v="no">아니요</button></div></div>`}
+  return `<div class="ecard">${head()}<div class="etitle">이미 담아 둔 ${esc(p.place_name)}${jong(p.place_name)?'이에요':'예요'}. ${esc(withName(c))}과의 대화에도 표시할까요?</div><div class="ereason">${esc(listName(o))}에 있음 · ${esc(cd.draft.reason)}</div><div class="btns"><button class="b pri" data-act="q1" data-v="save">함께 표시</button><button class="b ter" data-act="q1" data-v="no">아니요</button></div></div>`}
  if(cd.kind==='bundle'){
   return `<div class="ecard">${head()}<div class="etitle">${cd.places.length}곳을 보냈어요. 담아 둘 곳만 골라 주세요.</div>${cd.places.map(pid=>`<button class="chk ${cd.pick.includes(pid)?'on':''}" data-act="bundlePick" data-pid="${pid}"><i>${cd.pick.includes(pid)?`<span style="color:#fff">${IC.check(14)}</span>`:''}</i><div class="mid"><b>${esc(P(pid).place_name)}</b><small>${esc(P(pid).cat)} · ${esc(P(pid).address_name)}</small></div></button>`).join('')}<div class="btns"><button class="b pri" data-act="bundleSave" ${cd.pick.length?'':'disabled'}>고른 곳 담기</button><button class="b ter" data-act="cardClose">안 담기</button></div></div>`}
  if(cd.kind==='today'){const p=P(cd.placeId);
@@ -975,7 +1151,7 @@ function dockView(c){
  if(d.kind==='remember'){const k=S.ctx.find(x=>x.id===d.ctxId);
   return `<div class="ecard wide">${head()}<div class="etitle">${md(d.when)}(${WK[D(d.when).getDay()]}) ${hm(d.when)} 약속으로 기억할까요?</div><div class="ereason">${esc(P(k.placeId).place_name)} · 다녀온 뒤 한 번만 물어볼게요</div><div class="btns"><button class="b pri" data-act="remember" data-v="y">기억하기</button><button class="b ter" data-act="remember" data-v="n">아니요</button></div></div>`}
  if(d.kind==='suggest'){
-  return `<div class="ecard wide">${head()}<div class="etitle">‘${PRESET_NAME[d.to]}’으로 바꿀까요?</div><div class="ereason">${esc(d.why)} · 바꾸는 결정은 언제나 직접 해요</div><div class="btns"><button class="b pri" data-act="suggest" data-v="y">바꾸기</button><button class="b ter" data-act="suggest" data-v="n">지금 그대로</button></div></div>`}
+  return `<div class="ecard wide">${head()}<div class="etitle">‘${PRESET_NAME[d.to]}’${jong(PRESET_NAME[d.to])?'으로':'로'} 바꿀까요?</div><div class="ereason">${esc(d.why)} · 바꾸는 결정은 언제나 직접 해요</div><div class="btns"><button class="b pri" data-act="suggest" data-v="y">바꾸기</button><button class="b ter" data-act="suggest" data-v="n">지금 그대로</button></div></div>`}
  if(d.kind==='next'){const k=S.ctx.find(x=>x.id===d.ctxId);const o=chatOf(k.chatId);
   return `<div class="ecard wide">${head()}<div class="etitle">${esc(withName(o))}과도 가자던 곳이에요 (${md(k.createdAt)})</div><div class="ereason">${esc(P(k.placeId).place_name)} · ${esc(o.name)}와는 아직 ‘${k.stage}’</div><div class="btns"><button class="b pri" data-act="recommend" data-ctx="${k.id}">${esc(o.name)}에게 추천하기</button><button class="b ter" data-act="dockClose">나중에</button></div></div>`}
  if(d.kind==='drop'){const k=S.ctx.find(x=>x.id===d.ctxId);
@@ -985,7 +1161,7 @@ function dockView(c){
  return '';
 }
 function toastView(){const t=S.ui.toast;if(!t)return '';
- return `<div class="toast"><span>${t.kind==='auto'||t.kind==='person'?sym(14,'white')+' ':''}${esc(t.text)}${lb()}</span>${t.undo?`<button data-act="undo" data-ctx="${t.ctxId}">되돌리기 5</button>`:''}${t.edit?`<button data-act="editAppt" data-ctx="${t.ctxId}">수정</button>`:''}${t.map?`<button data-act="toMap" data-ctx="${t.ctxId}">카카오맵에서 보기</button>`:''}</div>`}
+ return `<div class="toast"><span>${t.kind==='auto'||t.kind==='person'?sym(14,'white')+' ':''}${esc(t.text)}${lb()}</span>${t.undo?`<button data-act="undo" data-ctx="${t.ctxId}">되돌리기 5</button>`:''}${t.edit?`<button data-act="editAppt" data-ctx="${t.ctxId}">수정</button>`:''}${t.map?`<button data-act="toMap" data-ctx="${t.ctxId}">카카오맵에서 보기</button>`:''}${t.goChat?`<button data-act="goChat" data-id="${t.goChat}">채팅방 가기</button>`:''}</div>`}
 /* ---------- 카나나 언젠가 홈·설정 ---------- */
 function eonHome(){
  const by=s=>S.ctx.filter(k=>k.stage===s).length;
@@ -1063,80 +1239,11 @@ function mapBase(pins,kp,key){
  <g fill="#8a8178" font-size="12" font-weight="700" font-family="Noto Sans KR">${HOODS.map(h=>`<text x="${h.x}" y="${h.y}" text-anchor="middle">${h.n}</text>`).join('')}</g>
  <g fill="#B9B0A6">${Object.values(PLACES).map(p=>`<circle cx="${p.x+8}" cy="${p.y+14}" r="2.4"/>`).join('')}</g></svg>${pins||''}`;
 }
-function mapApp(){
- const v=S.map.view;let body='';
- if(v==='place')return `<div class="app">${placeView()}${mapTabs()}</div>`;
- if(v==='room')return `<div class="app">${roomListView()}${mapTabs()}</div>`;
- if(v==='fav')body=favView();
- else if(v==='search')body=searchView();
- else if(v==='eon')body=eonMap();
- else body=`<div class="map">${mapBase('',(S.map.results||[]).map(pid=>({pid})),'home')}<button class="mSearch" data-act="mapSearch">${IC.search(20)}<span>장소, 버스, 지하철, 주소 검색</span></button></div>`;
- return `<div class="app">${body}${mapTabs()}</div>`;
-}
-function mapTabs(){const v=S.map.view;const on=k=>(v===k||(k==='fav'&&v==='room'))?'on':'';
- const nb=S.map.monthly&&!S.map.monthlySeen?'<span class="nb">N</span>':'';
- return `<div class="mTab"><button class="${on('home')}" data-act="mapTab" data-v="home">${IC.home()}홈</button><button data-act="mapTab" data-v="home">${IC.target()}주변</button><button class="${on('eon')}" data-act="mapTab" data-v="eon">${sym(22,v==='eon'?'solid':'gray')}언젠가${nb}</button><button class="${on('fav')}" data-act="mapTab" data-v="fav">${IC.star()}즐겨찾기</button><button data-act="mapTab" data-v="home">${IC.my()}MY</button></div>`}
 function ctxFiltered(list){
  const m=S.map;let l=list;
  if(m.stF!=='전체')l=l.filter(k=>k.stage===m.stF);
  if(m.pF!=='전체')l=l.filter(k=>chatOf(k.chatId).name===m.pF);
  return l;
-}
-function eonMap(){
- const byPlace={};ctxFiltered(S.ctx).forEach(k=>{(byPlace[k.placeId]=byPlace[k.placeId]||[]).push(k)});
- const pins=Object.entries(byPlace).map(([pid,ks])=>{const p=P(pid);const st=ks.some(k=>k.stage!=='다녀옴')?prio(ks.filter(k=>k.stage!=='다녀옴'))[0].stage:'다녀옴';return `<button class="pin ${S.map.focus===pid?'focus':''}" style="left:${p.x}px;top:${p.y}px" data-act="openPlace" data-pid="${pid}">${stagePin(st)}<span>${esc(p.place_name)}</span></button>`}).join('');
- const people=['전체',...new Set(S.ctx.map(k=>chatOf(k.chatId).name))];
- const rows=prio(ctxFiltered(S.ctx)).map(k=>`<button class="pItem" data-act="openPlace" data-pid="${k.placeId}"><div class="mid"><b>${esc(P(k.placeId).place_name)}</b><small>${esc(P(k.placeId).cat)} · ${esc(P(k.placeId).address_name)}</small><div class="src">${tag(k.stage)} ${esc(chatOf(k.chatId).name)} · ${md(k.createdAt)}</div></div></button>`).join('');
- const coach=S.ui.mapCoach&&S.set.preset==='normal'?`<div class="coach" style="top:120px;left:20px">대화에서 담은 곳이 <b>언젠가 탭</b>에 모여요. 모양으로 단계를 구분해요: 점선 관심 · 외곽선 바람 · 채움 계획.<br><button data-act="mapCoachOff">알겠어요</button></div>`:'';
- const kp=Object.entries(byPlace).map(([pid,ks])=>({pid,st:ks.some(k=>k.stage!=='다녀옴')?prio(ks.filter(k=>k.stage!=='다녀옴'))[0].stage:'다녀옴',focus:S.map.focus===pid}));
- return `<div class="map">${mapBase(pins,kp,'eon')}<button class="mSearch" data-act="mapSearch">${IC.search(20)}<span>장소, 버스, 지하철, 주소 검색</span></button>
- <div class="mSheet"><div class="grab" style="width:36px;height:4px;border-radius:2px;background:#ddd;margin:8px auto"></div><div style="padding:0 16px 6px;display:flex;align-items:center;gap:8px"><b style="font-size:16px">언젠가 · ${S.ctx.length}곳</b><span style="font-size:12px;color:#888">대화에서 담은 곳</span></div>
- <div class="fchips"><button class="fchip ${S.map.pF!=='전체'?'on':''}" data-act="cycleP">사람 ${S.map.pF==='전체'?'▾':': '+esc(S.map.pF)}</button><button class="fchip ${S.map.stF!=='전체'?'on':''}" data-act="cycleSt">상태 ${S.map.stF==='전체'?'▾':': '+S.map.stF}</button></div>
- <div class="body" data-sk="eonl">${rows||'<div class="empty">대화에서 담은 곳이 여기 모여요</div>'}</div></div>${coach}</div>`;
-}
-function favView(){
- const seg=S.map.seg;
- let inner='';
- if(seg==='mine'){inner=S.myList.length?S.myList.map(pid=>`<button class="pItem" data-act="openPlace" data-pid="${pid}">${IC.star_f(20)}<div class="mid"><b>${esc(P(pid).place_name)}</b><small>${esc(P(pid).cat)} · ${esc(P(pid).address_name)}</small></div></button>`).join(''):'<div class="empty">직접 저장한 장소가 없어요<br>장소 상세의 ‘저장’으로 담아요</div>'}
- else{
-  const by={};S.ctx.forEach(k=>{(by[k.chatId]=by[k.chatId]||[]).push(k)});
-  const mon=S.map.monthly?`<button class="mBanner" style="position:static;margin:8px 16px;width:calc(100% - 32px)" data-act="openRoom" data-id="${S.map.monthly.chatId}">${sym(14)} 이번 달, <b>${esc(withName(chatOf(S.map.monthly.chatId)))}과 아직 안 간 곳 ${S.map.monthly.n}곳</b><br><small style="color:#777">한 달에 한 번 정리해 드려요</small></button>`:'';
-  const ai=S.ctx.filter(k=>k.savedBy==='ai');
-  inner=`${mon}<div style="padding:8px 16px 4px;font-size:12.5px;color:#888">대화에서 담은 곳이 대화방별로 모여요 · 나에게만 보여요</div>
-  ${Object.entries(by).map(([cid,ks])=>{const c=chatOf(cid);const left=ks.filter(k=>k.stage!=='다녀옴').length;return `<button class="roomCard" data-act="openRoom" data-id="${cid}">${chatAva(c)}<div class="mid"><b>${esc(listName(c))}</b><small>안 간 곳 ${left} · 다녀온 곳 ${ks.length-left} · ${c.type==='dm'?'1:1':'단톡'}</small></div>${IC.chev()}</button>`}).join('')||'<div class="empty">아직 담은 곳이 없어요<br>대화에서 담으면 여기에 대화방별 리스트가 생겨요</div>'}
-  ${S.set.preset==='active'&&ai.length?`<button class="roomCard" data-act="openRoom" data-id="__ai">${sym(40,'tile')}<div class="mid"><b>AI가 담은 장소</b><small>${ai.length}곳 · 근거 보기 · 일괄 정리</small></div>${IC.chev()}</button>`:''}`}
- return `<div class="mHead"><b>즐겨찾기</b>${IC.search(20)}</div><div class="favTop"><div class="seg"><button class="${seg==='mine'?'on':''}" data-act="favSeg" data-v="mine">${IC.star(16)} 내 리스트</button><button class="${seg==='eon'?'on':''}" data-act="favSeg" data-v="eon">${sym(16)} 카나나 언젠가</button></div></div><div class="body" data-sk="fav">${inner}</div>`;
-}
-function roomListView(){
- const id=S.map.roomId;const isAi=id==='__ai';const c=isAi?null:chatOf(id);
- let list=isAi?S.ctx.filter(k=>k.savedBy==='ai'):S.ctx.filter(k=>k.chatId===id);
- list=S.map.stF==='전체'?list:list.filter(k=>k.stage===S.map.stF);
- const sort=S.map.sort;
- const sorted=sort==='time'?[...list].sort((a,b)=>b.createdAt-a.createdAt):sort==='added'||S.set.preset==='little'&&sort==='prio'?[...list].sort((a,b)=>a.createdAt-b.createdAt):sort==='person'?[...list].sort((a,b)=>a.people.join().localeCompare(b.people.join())):prio(list);
- const item=(k,i)=>{const p=P(k.placeId);const by=k.savedBy==='ai'?'AI가 담음':k.savedBy==='direct'?'직접 담음':'';return `<div class="pItem ${S.map.hl===k.id?'hl':''}"><span class="num">${k.stage==='다녀옴'?`<span style="color:var(--meta)">${IC.check(13)}</span>`:i+1}</span><button class="mid" style="text-align:left" data-act="openPlace" data-pid="${p.id}"><b>${esc(p.place_name)}</b><small>${esc(p.cat)} · ${esc(p.address_name)}</small><div class="src">${tag(k.stage)} ${isAi?esc(chatOf(k.chatId).name)+' · ':''}${md(k.createdAt)}${by?' · '+by:''}${k.visit?' · '+esc(k.visit):''}${k.mentions>1?` · 언급 ${k.mentions}`:''}</div></button><div class="side"><button class="sb" data-act="viewChat" data-ctx="${k.id}">대화 보기</button>${k.stage!=='다녀옴'&&!isAi?`<button class="sb" data-act="markDone" data-ctx="${k.id}">다녀왔어요</button>`:''}${S.set.preset==='active'?`<button class="sb" data-act="why" data-ctx="${k.id}">왜?</button>`:''}${isAi?`<button class="sb" data-act="dropCtx" data-ctx="${k.id}">빼기</button>`:''}</div></div>`};
- const notYet=sorted.filter(k=>k.stage!=='다녀옴'),done=sorted.filter(k=>k.stage==='다녀옴');
- const sorts=[['prio',S.set.preset==='little'?'담은 순':'우선순위'],['time','시간순'],...(c&&c.type==='group'||isAi?[['person','친구순']]:[])];
- return `<div class="mHead"><button data-act="mapBack">${IC.back()}</button><b>${isAi?'AI가 담은 장소':esc(listName(c))}</b>${c?chatAva(c).replace('class="ava','class="ava sm" style="transform:scale(.7)'):''}</div>
- <div class="fchips">${sorts.map(s=>`<button class="fchip ${sort===s[0]?'on':''}" data-act="sort" data-v="${s[0]}">${s[1]}</button>`).join('')}<button class="fchip ${S.map.stF!=='전체'?'on':''}" data-act="cycleSt">상태 ${S.map.stF==='전체'?'▾':': '+S.map.stF}</button></div>
- <div class="body" data-sk="rl" style="flex:1">${notYet.length?`<div class="sec">아직 안 간 곳 ${notYet.length}</div>${notYet.map(item).join('')}`:''}${done.length?`<div class="sec">다녀온 곳 ${done.length}</div>${done.map(item).join('')}`:''}${!list.length?'<div class="empty">담은 곳이 없어요</div>':''}
- ${isAi&&list.length?`<div style="padding:12px 16px"><button class="b sec full" data-act="clearAi">AI가 담은 곳 모두 빼기</button></div>`:''}</div>`;
-}
-function placeView(){
- const p=P(S.map.placeId);const ks=S.ctx.filter(k=>k.placeId===p.id);const saved=S.myList.includes(p.id);
- const first=prio(ks.filter(k=>k.stage!=='다녀옴'))[0]||ks[0];
- const sec=ks.length?`<div class="eonSec"><div class="ehead" style="margin-bottom:6px">${sym(14)}언젠가<span class="lock">${IC.lock(10)}나에게만 보여요</span></div>${ks.map(k=>{const c=chatOf(k.chatId);return `<div class="ctx"><div style="display:flex;gap:6px;align-items:center">${tag(k.stage)}<b style="font-size:14px">${esc(listName(c))}</b></div><div class="ereason" style="margin-top:3px">${esc(k.reason)}${k.appt?` · 약속 ${md(k.appt)} ${hm(k.appt)}`:''}</div><div class="btns">${k===first?`<button class="b pri" data-act="sendFromMap" data-ctx="${k.id}">${esc(c.name)}에게 보내기</button><button class="b sec" data-act="routeSheet" data-ctx="${k.id}">길찾기</button>`:`<button class="b sec" data-act="sendFromMap" data-ctx="${k.id}">${esc(c.name)}에게 보내기</button>`}<button class="b ter" data-act="viewChat" data-ctx="${k.id}">대화 보기</button>${S.set.preset==='active'?`<button class="b ter" data-act="why" data-ctx="${k.id}">왜 담았나요?</button>`:''}</div></div>`}).join('')}</div>`:'';
- return `<div class="mHead"><button data-act="mapBack">${IC.back()}</button><b>${esc(p.place_name)}</b>${IC.share(20)}</div><div class="place" data-sk="pl"><div class="hero" style="background:linear-gradient(135deg,${p.c[0]},${p.c[1]})"><div style="position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.5);color:#fff;font-size:11px;border-radius:8px;padding:2px 8px">사진 128</div></div>
- <div class="info"><h2>${esc(p.place_name)}</h2><div class="cat">${esc(p.cat)} · ${esc(p.address_name)} · ${p.dist}</div>${p.real?`<div class="meta">${esc(p.full_address||'')}</div>${p.phone?`<div class="meta">${esc(p.phone)}</div>`:''}<div class="meta" style="color:#258FFF;font-weight:700">카카오맵 실제 장소 데이터</div>`:`<div class="meta"><span class="open">영업 중</span>${esc(p.hours)}</div><div class="meta"><span style="color:#F5A623">${IC.star_f(14)}</span><b>${p.star}</b><span style="color:#888">리뷰 ${Math.round(p.star*61)}</span></div>`}</div>
- <div class="acts"><button data-act="routeSheet">${IC.route()}출발</button><button data-act="routeSheet">${IC.flag()}도착</button><button class="${saved?'on':''}" data-act="saveMine" data-pid="${p.id}">${saved?IC.star_f():IC.star()}저장</button><button>${IC.share()}공유</button></div>
- ${sec}<div style="padding:4px 16px 30px;font-size:13px;color:#777">메뉴 · 리뷰 · 블로그 (카카오맵 기존 정보 영역)<br>${p.real&&/^https:\/\//.test(String(p.place_url||'').replace('http://','https://'))?`<a href="${esc(String(p.place_url).replace('http://','https://'))}" target="_blank" rel="noopener" style="color:#258FFF">실제 카카오맵에서 열기</a>`:'<small style="color:#aaa">시안 표기의 가상 장소예요 (지도 위치는 해당 동네 기준).</small>'}</div></div>`;
-}
-function searchView(){
- const q=S.map.q||'';const qn=q.replace(/\s/g,'');
- const hood=HOODS.find(h=>qn&&(h.n.includes(qn)||qn.includes(h.n)));
- const res=KM.status==='ok'?(S.map.results||[]).map(P).filter(Boolean):qn?Object.values(PLACES).filter(p=>p.place_name.includes(qn)||p.address_name.includes(qn)||(hood&&p.address_name.includes(hood.n))||p.cat.includes(qn)):[];
- const savedHere=hood?S.ctx.filter(k=>P(k.placeId).address_name.includes(hood.n)):[];
- const banner=hood&&savedHere.length&&S.set.preset==='active'?`<button class="mBanner" style="position:static;margin:8px 12px;width:calc(100% - 24px)" data-act="hoodBanner">${sym(14)} <b>${esc(hood.n)}에 저장한 곳 ${new Set(savedHere.map(k=>k.placeId)).size}곳</b> 보기 ›<br><small style="color:#777">${savedHere.slice(0,2).map(k=>esc(P(k.placeId).place_name)+' · '+esc(chatOf(k.chatId).name)+' · '+k.stage).join(' / ')}</small></button>`:'';
- return `<div class="mHead" style="gap:8px"><button data-act="mapBack">${IC.back()}</button><input id="mapQ" placeholder="장소, 버스, 지하철, 주소 검색" value="${esc(q)}" style="flex:1;border:0;font-size:16px;height:40px;outline:none"></div>${banner}<div class="body" data-sk="sr">${res.map(p=>`<button class="pItem" data-act="openPlace" data-pid="${p.id}">${IC.search(18)}<div class="mid"><b>${esc(p.place_name)}</b><small>${esc(p.cat)} · ${esc(p.address_name)} · ${p.dist}</small></div></button>`).join('')||`<div class="empty">${q?(KM.status==='ok'?'검색 중이거나 결과가 없어요':'검색 결과가 없어요'):'성수, 연남, 합정처럼 동네나 가게 이름을 검색해 보세요'}</div>`}${KM.status==='ok'&&res.length?`<div style="padding:8px 16px"><button class="b sec full" data-act="resultsOnMap">지도에서 보기</button></div>`:''}</div>`;
 }
 /* ---------- 오버레이 ---------- */
 function overlays(){
@@ -1158,11 +1265,339 @@ function overlays(){
    h+=`<div class="dim"><div class="sheet"><div class="grab"></div>${head()}<h3>오늘 ${hm(t)} · ${esc(p.place_name)}</h3><p>${esc(chatOf(k.chatId).name)} · 지하철 28분 · 영업 중</p><div class="sumRow"><span>출발</span><b>${hm(go)}</b></div><div class="sumRow"><span>도착</span><b>${hm(t-12*MIN)}</b></div><p style="font-size:12px">경로 시간은 목업이에요 (카카오맵 경로 API 연결 자리)</p><div class="btns"><button class="b pri full" data-act="sheetClose">길찾기</button></div><div class="btns"><button class="b ter" data-act="sheetClose">나중에</button></div></div></div>`}
   if(sh.kind==='route'){h+=`<div class="dim"><div class="sheet"><div class="grab"></div><h3>길찾기</h3><p>카카오맵 기존 길찾기 화면으로 이어져요. 프로토타입에서는 생략해요.</p><div class="btns"><button class="b sec full" data-act="sheetClose">닫기</button></div></div></div>`}
  }
+ if(S.ui.hash)h+=hashSheet();
+ if(S.ui.mapShare)h+=mapShareSheet();
+ if(S.ui.save)h+=saveSheet();
+ if(S.ui.plus)h+=plusSheet();
+ if(S.ui.share)h+=shareSheet();
+ if(S.ui.picker)h+=pickerSheet();
  if(S.ui.handoff){const hd=S.ui.handoff;h+=`<div class="handoff">${sym(56,'tile')}<b>${hd.to==='map'?'카카오맵에서':'카카오톡에서'}<br>이어서 보여 드릴게요</b><small>${hd.to==='map'?'톡 → 맵':'맵 → 톡'}${hd.what?' · '+esc(hd.what):''}</small></div>`}
  if(S.ui.push){const p=S.ui.push;h+=`<button class="push" data-act="pushTap"><span class="pi">${sym(22,'white')}</span><span><b>${esc(p.title)}<small>지금</small></b><p>${esc(p.text)}</p></span></button>`}
  if(S.ui.toast&&!(S.app==='talk'&&S.talk.view==='room')){h+=`<div style="position:absolute;left:10px;right:10px;bottom:80px;z-index:45">${toastView()}</div>`}
  return h;
 }
+
+/* ===== 실제 카카오톡·카카오맵 UI (Android 참고 캡처 기준) ===== */
+const TOUCH=matchMedia('(pointer:coarse)').matches;
+const AIC={ // 실제 앱 아이콘 (선 굵기·크기 캡처에 맞춤)
+ search:()=>sv('<circle cx="10.5" cy="10.5" r="6.8"/><path d="M15.6 15.6L20.5 20.5"/>',24),
+ newchat:()=>sv('<path d="M11 4.2c-4.6 0-8.2 2.9-8.2 6.6 0 2.3 1.4 4.3 3.6 5.5l-.8 3.3 3.6-2.2c.6.1 1.2.1 1.8.1 1 0 1.9-.1 2.8-.4"/><path d="M18.5 9.5v7M15 13h7"/>',24),
+ gear:()=>sv('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8l1.6 2.3 2.7-.6.6 2.7 2.3 1.6-1.2 2.4 1.2 2.4-2.3 1.6-.6 2.7-2.7-.6L12 21.2l-1.6-2.3-2.7.6-.6-2.7-2.3-1.6L6 12.8 4.8 10.4l2.3-1.6.6-2.7 2.7.6z"/>',24),
+ back:()=>sv('<path d="M20 12H4.5M10.5 5.5L4 12l6.5 6.5"/>',24),
+ phone:()=>sv('<path d="M6.5 3.5h3l1.5 4.2-2 1.4a11 11 0 0 0 5.9 5.9l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/>',23),
+ menu:()=>sv('<path d="M4 6h16M4 12h16M4 18h16"/>',24),
+ scan:()=>sv('<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M7 12h10"/>',24),
+ plus:()=>sv('<path d="M12 5v14M5 12h14"/>',22),
+ hash:()=>sv('<path d="M9.5 4L8 20M16 4l-1.5 16M4.5 9h15M4 15h15"/>',21),
+ smile:()=>`<span style="width:30px;height:30px;border-radius:15px;background:#E9ECEF;display:grid;place-items:center">${sv('<circle cx="12" cy="12" r="8"/><path d="M8.8 13.8c1.7 1.9 4.7 1.9 6.4 0"/><circle cx="9.3" cy="10" r=".7" fill="currentColor"/><circle cx="14.7" cy="10" r=".7" fill="currentColor"/>',20)}</span>`,
+ sendArrow:()=>`<svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 3.5l17 8.5-17 8.5 3-8.5z" fill="#191919"/></svg>`,
+ share:()=>sv('<path d="M12 15V4.5M8 8l4-4 4 4M5.5 12.5v6.5h13v-6.5"/>',18),
+ tag:()=>sv('<path d="M3.5 6.5v5.2l8.3 8.3 8.2-8.2-8.3-8.3H6.5a3 3 0 0 0-3 3z"/><circle cx="8" cy="8" r="1.2"/>',20),
+ bell:()=>sv('<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',22,'fill="currentColor"'),
+ star:()=>sv('<path d="M12 4l2.4 5 5.4.7-4 3.8 1 5.4L12 16.3 7.2 18.9l1-5.4-4-3.8 5.4-.7z"/>',22),
+ tabFriend:on=>`<svg width="27" height="27" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="${on?'#191919':'#B4B4B4'}"/><path d="M4 20.5c1.4-3.8 4.4-5.6 8-5.6s6.6 1.8 8 5.6z" fill="${on?'#191919':'#B4B4B4'}"/></svg>`,
+ tabChat:on=>`<svg width="27" height="27" viewBox="0 0 24 24"><path d="M12 3.5c-5 0-9 3.2-9 7.2 0 2.6 1.7 4.9 4.3 6.2L6.4 20.6l4.4-2.7c.4 0 .8.1 1.2.1 5 0 9-3.2 9-7.3S17 3.5 12 3.5z" fill="${on?'#191919':'#B4B4B4'}"/></svg>`,
+ tabNow:on=>`<svg width="27" height="27" viewBox="0 0 24 24"><path d="M9 4.5c-3.9 0-7 2.6-7 5.9 0 2 1.2 3.8 3 4.9l-.7 2.6 3-1.8c.6.1 1.1.2 1.7.2" fill="none" stroke="${on?'#191919':'#B4B4B4'}" stroke-width="2"/><path d="M15 8c-3.9 0-7 2.6-7 5.9s3.1 5.9 7 5.9c.6 0 1.1-.1 1.7-.2l3 1.8-.7-2.6c1.8-1.1 3-2.9 3-4.9C22 10.6 18.9 8 15 8z" fill="${on?'#191919':'#B4B4B4'}"/><path d="M13.5 11.6l4 2.3-4 2.3z" fill="#fff"/></svg>`,
+ tabShop:on=>`<svg width="27" height="27" viewBox="0 0 24 24"><path d="M5 8.5h14l-1.1 11.5H6.1z" fill="${on?'#191919':'#B4B4B4'}"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5" fill="none" stroke="${on?'#191919':'#B4B4B4'}" stroke-width="2"/></svg>`,
+ tabMore:on=>`<svg width="27" height="27" viewBox="0 0 24 24"><g fill="${on?'#191919':'#B4B4B4'}"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></g></svg>`,
+ kmap:(s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#FEE500"/><path d="M12 4.5c-3.2 0-5.6 2.4-5.6 5.5 0 3.9 5.6 9.5 5.6 9.5s5.6-5.6 5.6-9.5c0-3.1-2.4-5.5-5.6-5.5z" fill="#258FFF"/><circle cx="12" cy="10" r="2.2" fill="#FEE500"/></svg>`,
+ talkIcon:(s=60)=>`<svg width="${s}" height="${s}" viewBox="0 0 60 60"><rect width="60" height="60" rx="16" fill="#FEE500"/><path d="M30 14c-10 0-18 6.3-18 14.2 0 5 3.3 9.4 8.3 11.9l-1.6 6 6.9-4.5c1.4.2 2.9.3 4.4.3 10 0 18-6.4 18-14.3S40 14 30 14z" fill="#3A1D1D"/><text x="30" y="32.5" text-anchor="middle" font-size="9.5" font-weight="900" fill="#FEE500" font-family="Arial">TALK</text></svg>`
+};
+/* ---------- 기기 프레임 ---------- */
+function statusBar(){const d=D(S.clock);const bg=S.app==='talk'&&S.talk.view==='room'?'var(--kchat)':S.app==='home'?'transparent':S.app==='talk'&&S.talk.drawer?'#F2F3F6':'#fff';
+ return `<div class="status" style="background:${bg}"><span><small style="font-size:10px;font-weight:700">U⁺</small> ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}</span><span class="punch"></span><span class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z" fill="#222"/><path d="M17 9l4 6M21 9l-4 6"/></svg><b style="font-size:8px;line-height:8px;letter-spacing:-.2px">LTE<br>↓↑</b><svg width="14" height="12" viewBox="0 0 14 12"><rect x="0" y="8" width="2.4" height="4" fill="#222"/><rect x="3.8" y="5.5" width="2.4" height="6.5" fill="#222"/><rect x="7.6" y="3" width="2.4" height="9" fill="#222"/><rect x="11.4" y="0" width="2.4" height="12" fill="#222"/></svg><span class="batt">${Math.max(41,98-Math.floor((S.clock-T0)/HOUR)%57)}</span></span></div>`}
+function navBar(){const kb=S.app==='talk'&&S.talk.view==='room'&&S.talk.kb&&!TOUCH;const bg=kb?'#E9ECF0':S.app==='talk'&&S.talk.view==='room'?'var(--kchat)':'#F9F9F9';
+ return `<div class="navbar" style="background:${bg}">${kb?`<span class="nmic">${sv('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',18)}</span>`:''}<button data-act="navRecent" aria-label="최근 앱">${sv('<path d="M7 6v12M12 6v12M17 6v12"/>',20)}</button><button data-act="goHome" aria-label="홈">${sv('<rect x="6" y="6" width="12" height="12" rx="5"/>',20)}</button><button data-act="${kb?'kbClose':'navBack'}" aria-label="뒤로">${kb?sv('<path d="M6 9l6 6 6-6"/>',20):sv('<path d="M15 5l-7 7 7 7"/>',20)}</button></div>`}
+function homeScreen(){
+ const apps=[['카카오톡','talk',AIC.talkIcon(56)],['카카오맵','map',`<span class="aI" style="background:#fff">${AIC.kmap(40)}</span>`],['카메라','x','<span class="aI" style="background:#3c3c3c"></span>'],['갤러리','x','<span class="aI" style="background:#f1c6d3"></span>'],['캘린더','x','<span class="aI" style="background:#fff"></span>'],['설정','x','<span class="aI" style="background:#8a8f99"></span>'],['Chrome','x','<span class="aI" style="background:#fff"></span>'],['메시지','x','<span class="aI" style="background:#4f8ef7"></span>']];
+ return `<div class="home"><div class="clock">${D(S.clock).getHours()}:${String(D(S.clock).getMinutes()).padStart(2,'0')}<small>${D(S.clock).getMonth()+1}월 ${D(S.clock).getDate()}일 ${WK[D(S.clock).getDay()]}요일</small></div><div class="hgrid">${apps.map(a=>`<button class="appIcon ${a[1]==='x'?'faded':''}" ${a[1]!=='x'?`data-act="openApp" data-app="${a[1]}"`:''}>${a[2]}<span>${a[0]}</span></button>`).join('')}</div></div>`;
+}
+/* ---------- 카카오톡 ---------- */
+function talkApp(){
+ const v=S.talk.view;
+ if(v==='room')return roomView();
+ if(v==='onb')return onbView();
+ if(v==='eonHome')return eonHome();
+ if(v==='eonSet')return eonSettings();
+ if(v==='kset')return ksetView();
+ if(v==='kanana')return kananaView();
+ let body='';
+ if(S.talk.tab==='chats')body=chatList();
+ else if(S.talk.tab==='friends')body=friends();
+ else if(S.talk.tab==='more')body=more();
+ else if(S.talk.tab==='now')body=nowTab();
+ else body=`<div class="kHead"><h1>쇼핑</h1></div><div class="empty">이 탭은 프로토타입 범위 밖이에요.</div>`;
+ const tot=Object.values(S.chats).reduce((a,c)=>a+(c.unread||0),0)+160;
+ const t=(k,ic,extra='')=>`<button class="${S.talk.tab===k?'on':''}" data-act="tab" data-tab="${k}" aria-label="${k}">${ic(S.talk.tab===k)}${extra}</button>`;
+ return `<div class="app">${body}<div class="tabbar">${t('friends',AIC.tabFriend)}${t('chats',AIC.tabChat,`<span class="cnt">${tot}</span>`)}${t('now',AIC.tabNow)}${t('shop',AIC.tabShop,'<span class="dot"></span>')}${t('more',AIC.tabMore,'<span class="dot"></span>')}</div></div>`;
+}
+function chatList(){
+ const list=Object.values(S.chats).filter(c=>!c.hidden).sort((a,b)=>lastMsg(b).ts-lastMsg(a).ts);
+ const tot=list.reduce((a,c)=>a+(c.unread||0),0)+160;
+ const rows=list.map(c=>{const l=lastMsg(c);const n=c.type==='group'?(c.count||c.members.length+1):'';
+  return `<button class="row" data-act="openChat" data-id="${c.id}">${chatAva(c)}<div class="mid"><div class="nm">${c.type==='self'?'<span class="me">나</span>':''}${esc(c.name)}${n?`<small>${n}</small>`:''}${c.on&&S.set.onboarded?`<span class="eonMark" title="카나나 언젠가 켜짐">${sym(12)}</span>`:''}</div><div class="sub">${esc(l.t||'')}</div></div><div class="rt">${fmtList(l.ts)}${c.unread?`<span class="unread">${c.unread}</span>`:''}</div></button>`}).join('');
+ const coach=S.ui.coach==='list'?`<div class="coach" style="top:250px;left:60px">고른 대화방에 <b>언젠가 아이콘</b>이 붙었어요.<br>대화방 오른쪽 위 로고나 ≡ 메뉴에서 켜고 끌 수 있어요.<br><button data-act="coachOff">알겠어요</button></div>`:'';
+ const banner=S.set.onboarded?`<button class="kBanner" data-act="tabMoreEon"><span><b>카나나 언젠가 · ${PRESET_NAME[S.set.preset]}</b><small>대화에서 담은 곳 ${S.ctx.filter(k=>k.stage!=='다녀옴').length}곳 · 카카오맵에서 보기</small></span><i style="background:var(--grad)">${sym(30,'white')}</i></button>`:`<button class="kBanner" data-act="tabMoreEon"><span><b>새로운 AI, 카나나 언젠가</b><small>‘언젠가 가자’던 곳을 기억해 드려요</small></span><i style="background:var(--grad)">${sym(30,'white')}</i></button>`;
+ return `<div class="kHead"><h1>채팅</h1><div class="icons"><span class="rdot">${AIC.search()}</span>${AIC.newchat()}<button data-act="kset" aria-label="설정">${AIC.gear()}</button></div></div>
+ <div class="pills"><span class="pill on">전체</span><span class="pill"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 3.5c-5 0-9 3.2-9 7.2 0 2.6 1.7 4.9 4.3 6.2L6.4 20.6l4.4-2.7c.4 0 .8.1 1.2.1 5 0 9-3.2 9-7.3S17 3.5 12 3.5z" fill="#3E8BFF"/><g fill="#fff"><circle cx="8" cy="11" r="1.2"/><circle cx="12" cy="11" r="1.2"/><circle cx="16" cy="11" r="1.2"/></g></svg><span class="unread">${tot}</span></span><span class="pill"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4.2-2 1.4a11 11 0 0 0 5.9 5.9l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z" fill="#1FB94C"/></svg></span><span class="pill rdot2">${sv('<path d="M4 7h11M4 12h11M4 17h7M17 14v6M14 17h6"/>',18)}</span></div>
+ <div class="body" data-sk="list">${banner}${rows}</div>${coach}`;
+}
+function friends(){
+ const fs=['민지','지윤','수아','하린','수현','하준','민호','지민'];
+ return `<div class="kHead"><span class="ava xs" style="background:#E07A5F">지</span><h1 style="font-size:20px">지은</h1><div class="icons">${AIC.search()}${sv('<circle cx="10" cy="8" r="3.5"/><path d="M3.5 19c1.2-3.3 3.8-5 6.5-5s5.3 1.7 6.5 5M18 7v6M15 10h6"/>',24)}<button data-act="kset" aria-label="설정">${AIC.gear()}</button></div></div>
+ <div class="pills"><span class="pill on">친구</span><span class="pill">소식</span></div><div class="body">
+ <div class="secT">업데이트 프로필 ${fs.length>3?3:fs.length}</div><div class="fUpd">${['민지','수아','하린'].map(f=>`<span>${ava(f)}<small>${f}</small></span>`).join('')}<span><i class="fMore">${IC.chev(18)}</i><small>소식 더보기</small></span></div>
+ <div class="secT">생일인 친구</div><div class="row"><span class="ava" style="background:#FFE7A8">🎂</span><div class="mid"><div class="nm" style="font-weight:500">친구의 생일을 확인해 보세요.</div></div><small style="color:#999">1 ›</small></div>
+ <div class="secT">AI 1</div><button class="row" data-act="tabMoreEon"><span class="ava" style="background:#fff;border:1px solid #eee">${MIC.kanana(30)}</span><div class="mid"><div class="nm">Kanana</div><div class="sub">나를 먼저 챙겨주는 AI · 언젠가 ${S.set.onboarded?'켜짐':'NEW'}</div></div></button>
+ <div class="secT">친구 ${fs.length}</div>${fs.map(f=>`<div class="row">${ava(f)}<div class="mid"><div class="nm">${f}</div></div></div>`).join('')}</div>`;
+}
+function nowTab(){
+ const cards=[['카톡 업데이트 소식','새로운 기능을 확인해 보세요 ›','#EAF3FF'],['이번 주 추천 콘텐츠','함께 보면 좋은 이야기 ›','#fff'],['동네 소식','성북구 · 오늘의 날씨 9°','#E6F2FF'],['새로 나온 이모티콘','친구에게 선물해 보세요 ›','#E9F7E6'],['이벤트','참여하고 혜택 받기 ›','#F4FADF'],['게임 소식','친구와 함께 하기 ›','#FFE8EF']];
+ return `<div class="kHead"><h1 style="font-size:19px">카카오 나우</h1></div><div class="body nowG">${cards.map(c=>`<div class="nowC" style="background:${c[2]}"><b>${c[0]}</b><small>${c[1]}</small></div>`).join('')}<p class="empty" style="grid-column:1/-1">프로토타입용 자리 표시 화면이에요.</p></div>`;
+}
+function more(){
+ const done=S.ctx.filter(k=>k.stage==='다녀옴').length,saved=S.ctx.length-done;
+ const items=[['선물하기','<path d="M4 9h16v3H4zM5.5 12h13v8h-13zM12 9v11M12 9c-1.5-4-6-4-6-1.5S10 9 12 9zm0 0c1.5-4 6-4 6-1.5S14 9 12 9z"/>'],['받은선물','<path d="M12 20s-8-4.6-8-10a4.5 4.5 0 0 1 8-2.6A4.5 4.5 0 0 1 20 10c0 5.4-8 10-8 10z"/>'],['톡딜','<path d="M5 19L19 5M7 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>',1],['이모티콘','<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14c1.8 2 5.2 2 7 0"/>'],['라이브쇼핑','<rect x="3.5" y="6" width="17" height="11" rx="2"/><path d="M8 20h8"/>',1],['메이커스','<circle cx="12" cy="12" r="8.5"/><path d="M8 15V9l4 4 4-4v6"/>',1],['프렌즈','<circle cx="12" cy="13" r="7"/><circle cx="7" cy="6.5" r="2"/><circle cx="17" cy="6.5" r="2"/>',1],['AI국민비서','<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>'],['모바일신분증','<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M13.5 10h4M13.5 14h4M6 16h6"/>'],['톡클라우드','<path d="M7 18a4 4 0 0 1-.6-8 5.5 5.5 0 0 1 10.7 1.2A3.5 3.5 0 0 1 17 18z"/>'],['캘린더','<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M9 13l2 2 4-4"/>']];
+ return `<div class="kHead"><h1>더보기</h1><div class="icons"><span class="rdot">${AIC.search()}</span>${AIC.scan()}<button class="rdot" data-act="kset" aria-label="설정">${AIC.gear()}</button></div></div><div class="body moreB">
+ <div class="pills" style="padding:2px 16px 12px"><span class="pill on">홈</span><span class="pill">지갑</span><span class="pill">게임</span></div>
+ <div class="payBar"><b>${sv('<path d="M12 4c-5 0-9 3-9 6.8 0 2.4 1.6 4.5 4 5.7L6.3 20l4-2.5c.6.1 1.1.1 1.7.1 5 0 9-3 9-6.8S17 4 12 4z"/>',16,'fill="#191919" stroke="none"')} pay</b><span style="font-weight:800">0원</span><em>송금</em><em>자산</em><em>결제</em></div>
+ <div class="mGrid">${items.map(x=>`<div class="${x[2]?'nd':''}"><i>${sv(x[1],28)}</i>${x[0]}</div>`).join('')}<button class="${S.set.onboarded?'':'nd'}" data-act="openEon"><i>${sym(30,'outline')}</i>카나나 언젠가</button><div class="dots"><b></b><i></i><i></i></div></div>
+ ${S.set.onboarded?`<button class="eonMoreCard" data-act="openEon">${sym(36,'tile')}<span><b>카나나 언젠가 · ${PRESET_NAME[S.set.preset]}</b><small>가고 싶은 곳 ${saved} · 다녀온 곳 ${done}</small></span>${IC.chev()}</button>`:`<button class="eonMoreCard" data-act="openEon">${sym(36,'tile')}<span><b>새로운 AI · 카나나 언젠가 <em class="new">NEW</em></b><small>대화 속 ‘언젠가 가자’던 곳을 담아 두고 떠올려 줘요</small></span>${IC.chev()}</button>`}
+ <div class="adCard"><div style="display:flex;justify-content:space-between"><b>관심 있으실 만한 상품 추천드려요.</b><span class="adTag">AD</span></div><div class="adRow">${['#F6D4DD','#E3EEF8','#EEE'].map(c=>`<span><i style="background:${c}"></i><b>00,000원</b></span>`).join('')}</div></div></div>`;
+}
+/* ---------- 채팅방 ---------- */
+function mapCard(p,mine){
+ const n=p.real?0:Math.round((p.star||4)*17);
+ const stars=p.star?`<div class="mcStar"><span>★★★★★</span> ${p.star.toFixed(1)}<em>(${Math.round(p.star*3)})</em></div>`:'';
+ const ph=(k)=>`<i style="background:linear-gradient(${135+k*40}deg,${p.c[0]},${p.c[1]})"></i>`;
+ return `<div class="mCard"><b class="mcT">${esc(p.place_name)}</b>${stars}<div class="mcA">${esc(p.full_address||('서울 '+p.address_name))}</div><div class="mcG">${ph(0)}${ph(1)}${ph(2)}<span>${ph(3)}${n?`<em>+${n}</em>`:''}</span></div><div class="mcB"><span>장소 더보기</span><span>길찾기</span></div><div class="mcF">${AIC.kmap(18)}<span>카카오맵</span>${IC.chev(14)}</div></div>`;
+}
+function roomView(){
+ const c=chatOf(S.talk.chatId);const el=eligible(c);
+ const n=c.type==='group'?(c.count||c.members.length+1):'';
+ const state=!S.set.onboarded||!el?'na':c.on?'on':'off';
+ const logo=c.id==='kanana'?'':`<button class="eonBtn ${state}" data-act="eonToggle" aria-label="카나나 언젠가 ${state==='on'?'켜짐':state==='off'?'꺼짐':'사용할 수 없음'}">${sym(19,state==='on'?'solid':'gray')}</button>`;
+ const dock=S.dock[c.id];
+ let badge='';
+ if(dock&&dock.kind==='q2'&&dock.badge&&!dock.open)badge=`<button class="slimBadge" data-act="dockOpen">${sym(14)}<span>${withName(c)}과 저장한 곳 <b>${dock.ids.length}</b></span><span style="margin-left:auto">${IC.chev()}</span></button>`;
+ if(dock&&dock.kind==='q3'&&!dock.open)badge=`<button class="slimBadge" data-act="dockOpen">${sym(14)}<span>한 달 전에 저장한 곳이 있어요</span><span style="margin-left:auto">${IC.chev()}</span></button>`;
+ let prevDay='';
+ const msgs=c.msgs.map((m,i)=>{
+  const day=D(m.ts).toDateString();let sep='';if(day!==prevDay){sep=`<div class="dateSep"><span>${sv('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',13)} ${dateLong(m.ts)}</span></div>`;prevDay=day}
+  const p=c.msgs[i-1],nx=c.msgs[i+1];const first=!p||p.a!==m.a||D(p.ts).toDateString()!==day||m.ts-p.ts>5*MIN;
+  const lastOfGroup=!nx||nx.a!==m.a||nx.ts-m.ts>MIN||D(nx.ts).toDateString()!==day;
+  const me=m.a==='나';const mk=S.marks[m.id]||{};
+  const inner=m.link?`<button class="bub lk" data-act="linkTap" data-pid="${m.link}" data-mid="${m.id}">${mapCard(P(m.link),me)}</button>`:`<div class="bub txt" data-mid="${m.id}">${esc(m.t).replace(/\n/g,'<br>')}</div>`;
+  const plus=mk.plus?`<button class="plusBtn ${mk.plus==='done'?'done':''}" data-act="plusTap" data-mid="${m.id}" aria-label="언젠가에 담기"><span style="color:var(--brand)">${mk.plus==='done'?IC.check(16):IC.plus(16)}</span></button>`:'';
+  const shareC=m.link?`<span class="shareC">${AIC.share()}</span>`:'';
+  const under=(mk.ai?`<div class="underTag">${IC.check(12)}AI가 담음 · ${esc(listName(c))}${lb()}</div>`:'')+(mk.warn?`<div class="underTag warn">${IC.warn(12)}민감할 수 있는 장소라 담지 않아요 · 나에게만 보여요</div>`:'');
+  const card=S.cards[c.id]&&S.cards[c.id].anchorId===m.id?inlineCard(c,S.cards[c.id]):'';
+  const tm=lastOfGroup||m.link?`<span class="tm">${me&&m.ts>S.clock-2*MIN?'<span class="r1">1</span>':''}${hm(m.ts)}</span>`:'';
+  const avatar=!me&&c.type!=='bot'?(first?ava(m.a,'sm'):'<span style="width:40px;flex:none"></span>'):!me?`<span class="ava sm" style="background:var(--grad)">${sym(20,'white')}</span>`:'';
+  return `${sep}<div class="m ${me?'me':''} ${first?'first':''} ${S.ui.hl===m.id?'hl':''}" data-mid="${m.id}">${avatar}<div class="col">${!me&&first?`<div class="who">${esc(m.a)}</div>`:''}<div class="line">${me?'':''}${me&&m.link?shareC:''}${inner}${!me&&m.link?'':''}${plus}${tm}${!me&&m.link?shareC:''}</div>${under}</div></div>${card}`;
+ }).join('');
+ const above=dockView(c);
+ const t=S.ui.toast?toastView():'';
+ const typed=!!S.talk.draft;
+ const kb=S.talk.kb&&!TOUCH?keyboard():'';
+ return `<div class="app room"><div class="roomHead"><button data-act="back" aria-label="뒤로">${AIC.back()}</button><div class="t">${esc(c.name)}${n?`<small>${n}</small>`:''}</div><div class="icons">${logo}${AIC.search()}${c.type==='dm'?AIC.phone():''}<button data-act="drawer" aria-label="채팅방 메뉴">${AIC.menu()}</button></div></div>${badge}
+ <div class="body msgs" data-sk="room" data-act="kbClose">${msgs}</div>
+ <div class="dock" data-sk="dock">${above}</div>
+ <div class="inputWrap"><div class="aboveInput">${t}${S.ui.banner&&S.ui.banner.chatId!==c.id?`<button class="otherBn" data-act="openChat" data-id="${S.ui.banner.chatId}">${ava(S.ui.banner.who,'xs')}<b>${esc(S.ui.banner.name)}</b><span>${esc(S.ui.banner.text)}</span></button>`:''}</div><div class="inputBar"><button class="ib" data-act="plusMenu" aria-label="더하기">${AIC.plus()}</button><input id="chatInput" placeholder="메시지 입력" autocomplete="off" value="${esc(S.talk.draft||'')}" ${TOUCH?'':'readonly'} data-act="kbOpen"><span class="ib">${AIC.smile()}</span>${typed?`<button class="sendC" data-act="sendMe" aria-label="전송">${AIC.sendArrow()}</button>`:`<button class="ib" data-act="hashOpen" aria-label="샵 검색">${AIC.hash()}</button>`}</div></div>${kb}${S.talk.drawer?drawerView(c):''}</div>`;
+}
+/* 삼성 키보드 (데스크톱 시연용 · 휴대폰에서는 기기 키보드) */
+const KB={ko:[['ㅂ','ㅈ','ㄷ','ㄱ','ㅅ','ㅛ','ㅕ','ㅑ','ㅐ','ㅔ'],['ㅁ','ㄴ','ㅇ','ㄹ','ㅎ','ㅗ','ㅓ','ㅏ','ㅣ'],['ㅋ','ㅌ','ㅊ','ㅍ','ㅠ','ㅜ','ㅡ']],
+ koS:[['ㅃ','ㅉ','ㄸ','ㄲ','ㅆ','ㅛ','ㅕ','ㅑ','ㅒ','ㅖ'],['ㅁ','ㄴ','ㅇ','ㄹ','ㅎ','ㅗ','ㅓ','ㅏ','ㅣ'],['ㅋ','ㅌ','ㅊ','ㅍ','ㅠ','ㅜ','ㅡ']],
+ en:[['q','w','e','r','t','y','u','i','o','p'],['a','s','d','f','g','h','j','k','l'],['z','x','c','v','b','n','m']],
+ sym:[['+','×','÷','=','/','_','<','>','[',']'],['!','@','#','₩','%','^','&','*','(',')'],['-',"'",'"',':',';','?','~']]};
+function keyboard(){
+ const m=S.talk.kbMode||'ko';const L=m==='ko'?(S.talk.kbShift?KB.koS:KB.ko):m==='en'?KB.en.map(r=>r.map(k=>S.talk.kbShift?k.toUpperCase():k)):KB.sym;
+ const k=(x,cls='')=>`<button class="key ${cls}" data-act="key" data-k="${esc(x)}">${esc(x)}</button>`;
+ return `<div class="kb" data-kb="1"><div class="kbTool">${['<circle cx="12" cy="12" r="8"/><path d="M9 14c1.6 1.6 4.4 1.6 6 0"/>','<rect x="6" y="4" width="12" height="16" rx="2"/><path d="M9 4h6v3H9z"/>','<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 9h8M8 13h8"/>','<path d="M12 4l1.6 4.4L18 10l-4.4 1.6L12 16l-1.6-4.4L6 10l4.4-1.6z"/>','<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>','<circle cx="6" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="12" r="1"/>'].map(d=>`<span>${sv(d,18)}</span>`).join('')}</div>
+ <div class="kr">${'1234567890'.split('').map(x=>k(x)).join('')}</div>
+ <div class="kr">${L[0].map(x=>k(x)).join('')}</div><div class="kr" style="padding:0 4.5%">${L[1].map(x=>k(x)).join('')}</div>
+ <div class="kr"><button class="key fn ${S.talk.kbShift?'on':''}" data-act="key" data-k="⇧">⇧</button>${L[2].map(x=>k(x)).join('')}<button class="key fn" data-act="key" data-k="⌫">⌫</button></div>
+ <div class="kr"><button class="key fn sm" data-act="key" data-k="!#1">${m==='sym'?'가':'!#1'}</button><button class="key fn sm" data-act="key" data-k="한영">${m==='en'?'영':'한'}<small>/영</small></button>${k(',','sm')}<button class="key space" data-act="key" data-k=" ">⎵</button>${k('.','sm')}<button class="key fn sm" data-act="key" data-k="↵">↵</button></div></div>`;
+}
+function typeKey(x){
+ const el=document.getElementById('chatInput');let v=S.talk.draft||'';
+ if(x==='⇧'){S.talk.kbShift=!S.talk.kbShift;return render()}
+ if(x==='한영'){S.talk.kbMode=S.talk.kbMode==='en'?'ko':'en';return render()}
+ if(x==='!#1'){S.talk.kbMode=S.talk.kbMode==='sym'?'ko':'sym';return render()}
+ if(x==='↵'){if(v.trim()){S.talk.draft=v;return v.trim().startsWith('#')?A.hashSubmit():sendMine()}return}
+ if(x==='⌫'){if(window.Hangul&&/[가-힣ㄱ-ㅣ]$/.test(v)){const a=Hangul.disassemble(v);a.pop();v=Hangul.assemble(a)}else v=v.slice(0,-1)}
+ else if(window.Hangul&&/[ㄱ-ㅣ]/.test(x)){v=Hangul.assemble(Hangul.disassemble(v).concat([x]))}
+ else v+=x;
+ if(S.talk.kbShift&&S.talk.kbMode!=='en')S.talk.kbShift=false;
+ const had=!!S.talk.draft;S.talk.draft=v;if(el)el.value=v;
+ if(had!==!!v||x==='⇧')render();else if(el){el.scrollLeft=el.scrollWidth}
+}
+/* 채팅방 서랍 (≡) */
+function drawerView(c){
+ const ks=S.ctx.filter(k=>k.chatId===c.id);const el=eligible(c);
+ const mem=c.type==='dm'?[c.name]:c.members.slice(0,4);
+ const eon=c.type==='bot'?'':`<div class="dCard eonD"><div class="dRow">${sym(22)}<b>카나나 언젠가</b><span class="lock">${IC.lock(10)}나에게만 보여요</span></div>${!S.set.onboarded?`<button class="dRow dl" data-act="openEon"><span>아직 켜지 않았어요 · 설정하기</span>${IC.chev()}</button>`:!el?`<button class="dRow dl" data-act="beta"><span>이 대화방은 아직 지원하지 않아요 · 베타</span>${IC.chev()}</button>`:`<button class="dRow dl" data-act="drawerToggle"><span>이 대화에서 ${c.on?'켜짐':'꺼짐'}</span><span class="sw ${c.on?'on':''}"><i></i></span></button><button class="dRow dl" data-act="openRoomMap" data-id="${c.id}"><span>이 대화에서 담은 곳 ${ks.length}곳 · 카카오맵에서 보기</span>${IC.chev()}</button><button class="dRow dl" data-act="openSetFromRoom"><span>개입 정도 · ${PRESET_NAME[S.set.preset]}</span>${IC.chev()}</button>`}</div>`;
+ const icon=(d,col)=>`<i style="color:${col}">${sv(d,20)}</i>`;
+ return `<div class="drawer"><div class="dHead"><button data-act="drawerClose" aria-label="닫기">${AIC.back()}</button><span style="flex:1"></span>${AIC.bell()}${AIC.star()}${AIC.gear()}</div><div class="body" style="padding:0 14px 20px">
+ <div class="dProf">${c.type==='dm'?ava(c.name):chatAva(c)}<b>${esc(c.name)}</b></div>
+ <div class="dCard"><div class="dRow">${icon('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/>','#2BB673')}사진/동영상</div><div class="dThumbs">${[0,1,2,3].map(i=>`<i style="background:linear-gradient(135deg,hsl(${i*70+20} 40% 70%),hsl(${i*70+40} 35% 45%))"></i>`).join('')}</div><div class="dRow">${icon('<path d="M6 3h8l4 4v14H6z"/>','#555')}파일</div><div class="dRow">${icon('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>','#3E8BFF')}링크</div><div class="dRow">${icon('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M9 13l2 2 4-4"/>','#3E8BFF')}일정</div></div>
+ ${eon}
+ <div class="dCard dGrid"><div class="dRow">${icon('<path d="M5 4h14v16H5zM8 9h8M8 13h8"/>','#555')}게시판</div><div class="dRow">${icon('<path d="M4 10v4h3l7 5V5L7 10z"/>','#3E8BFF')}공지</div><div class="dRow">${icon('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/>','#7B5CFF')}투표</div><div class="dRow">${icon('<path d="M6.5 3.5h3l1.5 4.2-2 1.4a11 11 0 0 0 5.9 5.9l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/>','#1FB94C')}통화</div></div>
+ <div class="dCard"><div class="dRow">${icon('<rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/>','#555')}챗봇 <em style="font-style:italic;color:#999;font-size:12px">beta</em></div></div>
+ <div class="dCard"><div class="dRow" style="font-size:12.5px;color:#777">대화상대</div><div class="dRow" style="color:#3E8BFF">${sv('<path d="M12 5v14M5 12h14"/>',20)}초대하기</div>${mem.map(x=>`<div class="dRow">${ava(x,'xs')}${esc(x)}</div>`).join('')}<div class="dRow">${ava('나','xs')}지은</div></div>
+ <div class="dCard"><div class="dRow">비밀채팅방 만들기</div><div class="dRow" style="color:#E5483D">채팅방 나가기</div></div></div></div>`;
+}
+/* ---------- # 검색 시트 ---------- */
+function hashSheet(){
+ const h=S.ui.hash;const res=(h.results||[]).map(P).filter(Boolean);
+ return `<div class="dim" style="background:rgba(0,0,0,.45)"><div class="sheet hashS"><div class="grab"></div><div class="hsBar"><b>#</b><span>${esc(h.q)}</span><button data-act="sheetClose" aria-label="닫기">${IC.x(18)}</button>${AIC.search()}</div><div class="hsTabs"><b>장소</b><span>이미지</span><span>통합웹</span><span>뉴스</span><span>쇼핑</span><span>책</span></div>
+ <div class="hsCard"><div class="hsH"><span>현위치 주변 ${esc(h.q)}</span><em>현위치</em></div><div class="hsMap">${res.slice(0,3).map((p,i)=>`<span style="left:${22+i*24}%;top:${30+(i%2)*22}%">${'ABC'[i]}</span>`).join('')}<small>kakao</small></div><div class="hsSort"><span class="on">정확도순</span><span>거리순</span></div>
+ ${res.length?res.slice(0,5).map((p,i)=>`<div class="hsItem"><div class="mid"><b><em>${'ABCDE'[i]}</em> ${esc(p.place_name)}</b> <small>${esc(p.cat)}</small><div class="hsMeta"><span>${esc(p.dist||'')}</span> ${esc(p.address_name)}</div>${p.star?`<div class="hsMeta"><span>★</span> ${p.star} · 영업중</div>`:''}</div><i style="background:linear-gradient(135deg,${p.c[0]},${p.c[1]})"></i></div><button class="hsShare" data-act="hashShare" data-pid="${p.id}">공유하기</button>`).join(''):'<div class="empty">검색 결과가 없어요</div>'}</div></div></div>`;
+}
+/* ---------- 카카오맵 ---------- */
+/* 카카오맵 → 공유 → 카카오톡 (참고 캡처 17·18·19) */
+function shareSheet(){const p=P(S.ui.share.pid);const recent=['self','minji','jiyun','uni','sua'].map(chatOf);
+ return `<div class="dim" data-act="sheetClose"><div class="sheet shareS" data-stop="1"><h3>텍스트 공유</h3><div class="ssPrev"><span>${sv('<path d="M5 7h14M5 12h14M5 17h10"/>',18)}</span><small>[카카오맵] ${esc(p.place_name)}<br>${esc(p.full_address||p.address_name)}…</small>${sv('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',20)}</div>
+ <div class="ssRow">${recent.map(c=>`<button data-act="sharePick" data-id="${c.id}"><span class="ssA">${c.type==='self'?'<span class="ava" style="background:#fff;color:#191919;border:1px solid #eee">나</span>':chatAva(c)}<em>TALK</em></span><small>${esc(c.name)}</small></button>`).join('')}</div>
+ <div class="ssRow apps"><button><span class="ssApp" style="background:#3E6BFF">${sv('<path d="M7 12a5 5 0 0 1 9-3M17 12a5 5 0 0 1-9 3"/>',26,'stroke="#fff"')}</span><small>퀵 셰어</small></button><button data-act="sharePick" data-id=""><span class="ssApp" style="background:#FEE500">${AIC.talkIcon(52)}</span><small>카카오톡</small></button><button><span class="ssApp" style="background:#fff;border:1px solid #eee"><b style="color:#EA4335;font-size:22px">M</b></span><small>Gmail</small></button><button><span class="ssApp" style="background:linear-gradient(45deg,#FEDA75,#D62976,#4F5BD5)"></span><small>Instagram</small></button><button><span class="ssApp" style="background:#fff;border:1px solid #eee"><b style="color:#1FA463">▲</b></span><small>Drive</small></button></div></div></div>`}
+function pickerSheet(){const pk=S.ui.picker;const list=Object.values(S.chats).filter(c=>c.type!=='bot').sort((a,b)=>lastMsg(b).ts-lastMsg(a).ts);
+ return `<div class="dim"><div class="sheet pickS"><div class="grab"></div><div class="psSearch">${IC.search(18)}<span>공유하고 싶은 친구, 채팅방 검색 (초성 가능)</span></div><div class="pills" style="padding:10px 0"><span class="pill on">전체</span><span class="pill">친구</span><span class="pill">최근 공유</span></div>
+ ${list.map(c=>`<button class="row" style="padding:8px 0" data-act="pickChat" data-id="${c.id}">${chatAva(c)}<div class="mid"><div class="nm">${esc(c.name)}${c.type==='group'?`<small>${c.count||c.members.length+1}</small>`:''}</div><div class="sub">${esc(lastMsg(c).t||'')}</div></div><span class="radio ${pk.sel===c.id?'on':''}"></span></button>`).join('')}
+ <div class="psFoot"><button class="b ${pk.sel?'pri':'sec'} full" data-act="pickSend" ${pk.sel?'':'disabled'}>${pk.sel?esc(chatOf(pk.sel).name)+'에게 보내기':'보낼 대화방을 골라 주세요'}</button></div></div></div>`}
+
+/* 카카오톡 설정 › 카나나 (참고 캡처) */
+function ksetView(){const rows=[['카카오계정','<circle cx="9" cy="8" r="3.5"/><path d="M3 19c1.2-3.3 3.6-5 6-5s4.8 1.7 6 5M17 11h4"/>'],['개인/보안','<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'],['친구','<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'],['알림','<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/>'],['채팅','<path d="M12 4c-5 0-9 3-9 6.8 0 2.4 1.6 4.5 4 5.7L6.3 20l4-2.5c.6.1 1.1.1 1.7.1 5 0 9-3 9-6.8S17 4 12 4z"/>'],['화면','<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'],['이모티콘','<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14c1.8 2 5.2 2 7 0"/>'],['통화','<path d="M6.5 3.5h3l1.5 4.2-2 1.4a11 11 0 0 0 5.9 5.9l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/>'],['언어','<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17"/>']];
+ return `<div class="app" style="background:#fff"><div class="kHead"><button data-act="back" aria-label="뒤로">${AIC.back()}</button><h1 style="font-size:19px">설정</h1>${AIC.search()}</div><div class="body">
+ <div class="row">${ava('나')}<div class="mid"><div class="nm">지은</div><div class="sub">+82 10-0000-0000</div></div><span class="pill" style="height:30px;font-size:12px">관리</span></div><div style="height:8px;background:#F6F6F6"></div>
+ ${rows.slice(0,6).map(x=>`<div class="setRow"><i>${sv(x[1],22)}</i>${x[0]}</div>`).join('')}<button class="setRow" data-act="kanana"><i>${MIC.kanana(22)}</i>카나나${S.set.onboarded?'':'<span class="unread" style="font-size:9px;min-width:0;line-height:15px;margin-left:6px">N</span>'}</button>${rows.slice(6).map(x=>`<div class="setRow"><i>${sv(x[1],22)}</i>${x[0]}</div>`).join('')}</div></div>`}
+function kananaView(){return `<div class="app" style="background:#fff"><div class="kHead"><button data-act="back" aria-label="뒤로">${AIC.back()}</button><h1 style="font-size:19px">카나나</h1></div><div class="body" style="padding:0 20px 20px">
+ <div style="text-align:center;padding:16px 0 8px">${MIC.kanana(64)}<div style="font-weight:800;margin-top:10px">카나나 연구소</div><p style="font-size:12.5px;color:#777;margin:6px 0 10px">카나나로 새로워진 카카오톡의<br>AI 기능을 써보고 후기를 남겨주세요!</p><span class="pill" style="display:inline-flex;height:32px;font-size:13px">더 알아보기</span></div>
+ <button class="kRow eon" data-act="openEon"><span>${sym(26,'tile')}</span><div class="mid"><b>카나나 언젠가 ${S.set.onboarded?'':'<em class="new">NEW</em>'}</b><small>${S.set.onboarded?`${PRESET_NAME[S.set.preset]} · 켜진 대화방 ${Object.values(S.chats).filter(c=>c.on).length}개 · 담은 곳 ${S.ctx.length}`:'대화 속 ‘언젠가 가자’던 곳을 담아 두고 떠올려 줘요'}</small></div>${IC.chev()}</button>
+ <div class="kRow"><div class="mid"><b>대화/통화 요약</b><small>주고 받은 내용을 간결하게 요약해 드려요.</small></div><span class="sw"><i></i></span></div>
+ <div class="kRow"><div class="mid"><b>AI 영상 템플릿</b><small>템플릿만 고르면 사진을 영상으로 만들어 드려요.</small></div><span class="sw"><i></i></span></div>
+ <p style="font-size:11.5px;color:#999;line-height:1.6">• 카나나 언젠가는 켠 대화방의 장소 링크와 앞뒤 메시지만 살펴보고, 표시는 나에게만 보여요.<br>• 대화 원문은 저장하지 않아요.</p></div></div>`}
+function plusSheet(){return `<div class="dim"><div class="sheet"><div class="grab"></div><div style="display:flex;justify-content:space-between"><b>최근 사진</b><small style="color:#999">전송</small></div><div style="display:flex;gap:6px;margin:10px 0"><span style="width:72px;height:72px;border-radius:10px;background:#888;display:grid;place-items:center;color:#fff">${sv('<rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.5"/>',26)}</span>${[0,1,2].map(i=>`<span style="width:72px;height:72px;border-radius:10px;background:linear-gradient(135deg,hsl(${i*80+30} 30% 75%),hsl(${i*80+60} 30% 45%))"></span>`).join('')}</div>
+ ${[['사진','#2BB673','<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/>'],['파일','#555','<path d="M6 3h8l4 4v14H6z"/>'],['음성메시지','#E5483D','<path d="M6 10v4M10 7v10M14 9v6M18 11v2"/>'],['예약메시지','#7B5CFF','<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>'],['통화','#1FB94C','<path d="M6.5 3.5h3l1.5 4.2-2 1.4a11 11 0 0 0 5.9 5.9l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/>']].map(x=>`<div class="setRow" style="padding:10px 0"><i style="color:${x[1]}">${sv(x[2],20)}</i>${x[0]}</div>`).join('')}
+ <button class="setRow" style="padding:10px 0" data-act="plusEon"><i>${sym(20)}</i>카나나 언젠가 <small style="color:#999;margin-left:auto">${chatOf(S.talk.chatId).on?'켜짐':'꺼짐'}</small></button></div></div>`}
+
+/* ===== 카카오맵 (2차 참고 캡처·영상 기준) ===== */
+const MB='#2F6BEB';
+const MIC={
+ mic:()=>sv('<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',22),
+ kanana:(s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><defs><linearGradient id="kgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F913AB"/><stop offset=".35" stop-color="#FF5ED1"/><stop offset=".6" stop-color="#FF756C"/><stop offset=".8" stop-color="#FD9B3C"/><stop offset="1" stop-color="#FFCB00"/></linearGradient></defs><rect x="3.5" y="3.5" width="17" height="17" rx="7" fill="none" stroke="url(#kgr)" stroke-width="3.2"/></svg>`,
+ route:()=>`<svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 19V12a3 3 0 0 1 3-3h8.5M14 5.5L17.8 9 14 12.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ pinO:()=>sv('<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',22),
+ layers:()=>`<svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z" fill="${MB}"/><path d="M3 13l9 5 9-5" fill="none" stroke="${MB}" stroke-width="2"/></svg>`,
+ locate:()=>sv('<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>',22),
+ home:on=>`<svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-5h-5v5H4z" fill="${on?'#191919':'none'}" stroke="#191919" stroke-width="1.9" stroke-linejoin="round"/></svg>`,
+ bus:()=>sv('<rect x="5" y="3.5" width="14" height="14" rx="3"/><path d="M5 11h14M8 20.5v-3M16 20.5v-3"/><circle cx="8.5" cy="14.3" r=".8" fill="currentColor"/><circle cx="15.5" cy="14.3" r=".8" fill="currentColor"/>',24),
+ place:on=>`<svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" fill="${on?'#191919':'none'}" stroke="#191919" stroke-width="1.9"/><circle cx="12" cy="10" r="2.3" fill="${on?'#fff':'none'}" stroke="${on?'none':'#191919'}" stroke-width="1.9"/></svg>`,
+ save:on=>`<svg width="24" height="24" viewBox="0 0 24 24"><path d="M6.5 3.5h11v17L12 16.5l-5.5 4z" fill="${on?'#191919':'none'}" stroke="#191919" stroke-width="1.9" stroke-linejoin="round"/></svg>`,
+ dots:()=>sv('<circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/>',24),
+ bm:()=>sv('<path d="M7 4h10v16l-5-3.6L7 20z"/>',18),shr:()=>sv('<path d="M12 15V4.5M8 8l4-4 4 4M5.5 12.5v6.5h13v-6.5"/>',18),
+ tel:()=>`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4.2-2 1.4a11 11 0 0 0 5.9 5.9l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z" fill="${MB}"/></svg>`,
+ nav:()=>`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" fill="${MB}"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>`,
+ star:()=>`<span class="gStar"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z" fill="#7B6CF6"/></svg></span>`
+};
+const CATS=[['친구위치','#3E6BFF'],['음식점','#FF7A45'],['카페','#FF9F2E'],['편의점','#F5B400'],['맛집랭킹','#3E6BFF']];
+const stars=n=>`<span class="mstars">${'★★★★★'}</span>`;
+function mapNav(){const v=S.map.view;const on=k=>k===v||(k==='fav'&&(v==='room'))||(k==='home'&&['home','search','results','eon'].includes(v));
+ return `<div class="mNav"><button class="${on('home')?'on':''}" data-act="mapTab" data-v="home" aria-label="홈">${MIC.home(on('home'))}</button><button data-act="mapTab" data-v="transit" class="${v==='transit'?'on':''}" aria-label="대중교통">${MIC.bus()}</button><button data-act="mapTab" data-v="eon" class="${v==='eon'?'on':''}" aria-label="카나나 언젠가 지도">${MIC.place(v==='eon')}${S.map.monthly&&!S.map.monthlySeen?'<span class="nb">N</span>':''}</button><button class="${on('fav')?'on':''}" data-act="mapTab" data-v="fav" aria-label="저장">${MIC.save(on('fav'))}</button><button data-act="mapTab" data-v="mmore" class="${v==='mmore'?'on':''}" aria-label="더보기">${MIC.dots()}</button></div>`}
+function topBar(q){return `<div class="mTop">${q!=null?`<div class="mBar"><button data-act="mapClearQ" aria-label="뒤로">${IC.back(22)}</button><span class="q">${esc(q)}</span>${MIC.mic()}<button data-act="mapClearQ" aria-label="지우기">${IC.x(20)}</button></div>`:`<div class="mBar" ><button class="qb" data-act="mapSearch">${IC.search(20)}<span>성북구 정릉동</span></button>${MIC.mic()}<button data-act="mapTab" data-v="eon" aria-label="카나나 언젠가">${MIC.kanana(24)}</button></div><button class="mRoute" aria-label="길찾기">${MIC.route()}</button>`}</div>${q==null?`<div class="mCats">${CATS.map(c=>`<span><i style="background:${c[1]}"></i>${c[0]}</span>`).join('')}</div>`:''}`}
+function mapSide(){return `<div class="mSide"><span>${MIC.pinO()}</span><span>${MIC.layers()}</span></div>`}
+function peekCard(pid){const p=P(pid);if(!p)return '';const ks=S.ctx.filter(k=>k.placeId===pid);
+ return `<div class="mPeek"><div class="grab2"></div><button class="pkX" data-act="peekClose" aria-label="닫기">${IC.x(18)}</button><button class="pkBody" data-act="openPlace" data-pid="${pid}"><div class="pkT"><b>${esc(p.place_name)}</b><small>${esc(p.cat)}</small></div>
+ <div class="pkM">${p.star?`<b class="rt">${p.star.toFixed(1)}</b> ${stars()} <span class="g">(${Math.round(p.star*3)})</span> `:''}<b>영업 중</b> <span class="g">${esc((p.hours||'').split('·')[0])}</span></div>
+ <div class="pkM g">${esc(p.dist||'')} · ${esc(p.full_address||('서울 '+p.address_name))}</div>
+ ${ks.length?`<div class="pkEon">${sym(13)}<span>언젠가 · ${esc(ks.map(k=>chatOf(k.chatId).name).join(', '))}</span>${tag(prio(ks)[0].stage)}</div>`:''}
+ <div class="pkPh">${[0,1,2].map(i=>`<i style="background:linear-gradient(${120+i*50}deg,${p.c[0]},${p.c[1]})"></i>`).join('')}</div></button>${actBar(pid)}</div>`}
+function actBar(pid){return `<div class="mAct"><button data-act="saveSheet" data-pid="${pid}" aria-label="저장">${S.myList.includes(pid)?`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.6L7 20z" fill="${MB}"/></svg>`:MIC.bm()}</button><button data-act="mapShare" data-pid="${pid}" aria-label="공유">${MIC.shr()}</button><button aria-label="전화">${MIC.tel()}</button><button aria-label="위치">${MIC.nav()}</button><span style="flex:1"></span><button class="go" data-act="routeSheet">출발</button><button class="go" data-act="routeSheet">도착</button></div>`}
+function homeSheet(){return `<div class="mHome"><div class="grab2"></div><div class="mhRow"><span class="ava xs" style="background:#E7E9EE;color:#999">${IC.person(18)}</span><b>이름</b><span class="g">${sv('<path d="M4 11l8-6.5 8 6.5V20h-5v-5h-6v5H4z"/>',15,'fill="#191919" stroke="none"')} 집</span><span class="g">${MIC.pinO()} 서울 성북구 …</span></div><div class="mhCard"><div><b>매일 아침 가는길</b><span>미리 등록해두면 더 편리해요</span></div><em>등록하기</em></div>${S.set.onboarded?`<button class="mhCard eon" data-act="mapTab" data-v="eon">${sym(28,'tile')}<div><b>카나나 언젠가 · ${S.ctx.filter(k=>k.stage!=='다녀옴').length}곳</b><span>대화에서 담은 곳을 지도에서 보기</span></div>${IC.chev()}</button>`:''}</div>`}
+function mapApp(){
+ const v=S.map.view;
+ if(S.ui.splash)return `<div class="app"><div class="splash">${AIC.kmap(0).replace('width="0" height="0"','width="86" height="86"').replace('<rect width="24" height="24" rx="6" fill="#FEE500"/>','')}</div></div>`;
+ if(v==='place')return `<div class="app">${placeView()}</div>`;
+ if(v==='search')return `<div class="app">${searchView()}</div>`;
+ if(v==='transit'||v==='mmore')return `<div class="app"><div class="mHead"><b>${v==='transit'?'대중교통':'더보기'}</b></div><div class="empty">카카오맵 기존 화면 자리예요 · 프로토타입 범위 밖</div>${mapNav()}</div>`;
+ if(v==='room')return `<div class="app">${roomListView()}</div>`;
+ if(v==='fav')return `<div class="app">${favView()}${mapNav()}</div>`;
+ let pins=[],key='home',sheet='';
+ if(v==='eon'){const byPlace={};ctxFiltered(S.ctx).forEach(k=>{(byPlace[k.placeId]=byPlace[k.placeId]||[]).push(k)});
+  pins=Object.entries(byPlace).map(([pid,ks])=>({pid,st:ks.some(k=>k.stage!=='다녀옴')?prio(ks.filter(k=>k.stage!=='다녀옴'))[0].stage:'다녀옴',focus:S.map.peek===pid}));key='eon';
+  sheet=S.map.peek?peekCard(S.map.peek):eonSheet()}
+ else if(v==='results'){pins=(S.map.results||[]).map(pid=>({pid,focus:S.map.peek===pid}));key='res';sheet=S.map.peek?peekCard(S.map.peek):resultsSheet()}
+ else {pins=S.map.peek?[{pid:S.map.peek,focus:true}]:[];sheet=S.map.peek?peekCard(S.map.peek):homeSheet()}
+ const mockPins=KM.status==='ok'?'':pins.map(pn=>{const p=P(pn.pid);if(!p)return '';return `<button class="pin ${pn.focus?'focus':''}" style="left:${p.x}px;top:${p.y}px" data-act="mapPeek" data-pid="${p.id}">${pn.st?stagePin(pn.st):`<svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2.5c-4 0-7 3-7 6.9 0 4.9 7 12.1 7 12.1s7-7.2 7-12.1c0-3.9-3-6.9-7-6.9z" fill="${MB}"/><circle cx="12" cy="9.4" r="3" fill="#fff"/></svg>`}<span>${esc(p.place_name)}</span></button>`}).join('');
+ const coach=S.ui.mapCoach&&S.set.preset==='normal'&&v==='eon'?`<div class="coach" style="top:130px;left:20px">대화에서 담은 곳이 <b>카나나 언젠가</b> 지도에 모여요. 모양으로 단계를 구분해요: 점선 관심 · 외곽선 바람 · 채움 계획.<br><button data-act="mapCoachOff">알겠어요</button></div>`:'';
+ const q=v==='results'?S.map.q:v==='eon'?'카나나 언젠가':null;
+ return `<div class="app"><div class="map">${mapBase(mockPins,pins,key)}${topBar(q)}${mapSide()}<span class="mLoc2">${MIC.locate()}</span>${sheet}${coach}</div>${S.map.peek?'':mapNav()}</div>`;
+}
+function eonSheet(){const list=prio(ctxFiltered(S.ctx));const people=['전체',...new Set(S.ctx.map(k=>chatOf(k.chatId).name))];
+ return `<div class="mList"><div class="grab2"></div><div class="mlHead">${sym(18)}<b>카나나 언젠가</b><span class="lock">${IC.lock(10)}나에게만 보여요</span></div><div class="fchips"><button class="fchip ${S.map.pF!=='전체'?'on':''}" data-act="cycleP">사람 ${S.map.pF==='전체'?'▾':': '+esc(S.map.pF)}</button><button class="fchip ${S.map.stF!=='전체'?'on':''}" data-act="cycleSt">상태 ${S.map.stF==='전체'?'▾':': '+S.map.stF}</button></div>
+ <div class="body" data-sk="eonl">${list.map(k=>{const p=P(k.placeId);return `<button class="pItem" data-act="mapPeek" data-pid="${p.id}"><div class="mid"><b>${esc(p.place_name)}</b> <small style="display:inline">${esc(p.cat)}</small><div class="src">${tag(k.stage)} ${esc(chatOf(k.chatId).name)} · ${md(k.createdAt)}${k.savedBy==='ai'?' · AI가 담음':''}</div></div></button>`}).join('')||'<div class="empty">대화에서 담은 곳이 여기 모여요</div>'}</div></div>`}
+function resultsSheet(){const res=(S.map.results||[]).map(P).filter(Boolean);
+ return `<div class="mList"><div class="grab2"></div><div class="fchips"><span class="fchip">정확도순 ▾</span></div><div class="body" data-sk="resl">${res.map(p=>`<div class="rItem"><button class="mid" data-act="mapPeek" data-pid="${p.id}" style="text-align:left;width:100%"><b>${esc(p.place_name)}</b> <small>${esc(p.cat)}</small><div class="pkM">${p.star?`<b class="rt">${p.star.toFixed(1)}</b> ${stars()} <span class="g">(${Math.round(p.star*3)})</span> `:''}<span class="g">영업 중</span></div><div class="pkM g">${esc(p.dist||'')} · ${esc(p.address_name)}</div>${S.ctx.some(k=>k.placeId===p.id)?`<div class="pkEon">${sym(12)}<span>언젠가에 담긴 곳</span></div>`:''}</button><div class="mAct sm"><button data-act="saveSheet" data-pid="${p.id}">${MIC.bm()}</button><button data-act="mapShare" data-pid="${p.id}">${MIC.shr()}</button><button>${MIC.tel()}</button><button>${MIC.nav()}</button></div></div>`).join('')||'<div class="empty">검색 결과가 없어요</div>'}</div></div>`}
+function searchView(){
+ const q=S.map.q||'';const qn=q.replace(/\s/g,'');
+ const hood=HOODS.find(h=>qn&&(h.n.includes(qn)||qn.includes(h.n)));
+ const live=KM.status==='ok'?(S.map.results||[]).map(P).filter(Boolean):qn?Object.values(PLACES).filter(p=>p.place_name.includes(qn)||p.address_name.includes(qn)||(hood&&p.address_name.includes(hood.n))||p.cat.includes(qn)):[];
+ const savedHere=hood?S.ctx.filter(k=>P(k.placeId).address_name.includes(hood.n)):[];
+ const banner=hood&&savedHere.length&&S.set.preset==='active'?`<button class="mBanner" style="position:static;margin:8px 12px;width:calc(100% - 24px)" data-act="hoodBanner">${sym(14)} <b>${esc(hood.n)}에 저장한 곳 ${new Set(savedHere.map(k=>k.placeId)).size}곳</b> 보기 ›<br><small style="color:#777">${savedHere.slice(0,2).map(k=>esc(P(k.placeId).place_name)+' · '+esc(chatOf(k.chatId).name)+' · '+k.stage).join(' / ')}</small></button>`:'';
+ const recent=(S.map.recent||['카공족','성수 카페','합정 와인바']);
+ return `<div class="mSrch"><div class="mBar flat"><button data-act="mapBack" aria-label="뒤로">${IC.back(22)}</button><input id="mapQ" placeholder="장소·주소·버스 검색" value="${esc(q)}">${MIC.mic()}${MIC.kanana(22)}</div>
+ <div class="mCats" style="position:static;padding:8px 12px">${CATS.slice(1).map(c=>`<span><i style="background:${c[1]}"></i>${c[0]}</span>`).join('')}</div>
+ ${banner}<div class="body" data-sk="sr">${q?live.map(p=>`<button class="sRow" data-act="openResult" data-pid="${p.id}">${IC.search(18)}<span><b>${esc(p.place_name)}</b><small>${esc(p.cat)} · ${esc(p.address_name)}</small></span><em>${esc(p.dist||'')}</em></button>`).join('')+(live.length?`<button class="b sec full" style="margin:10px 16px;width:calc(100% - 32px)" data-act="resultsOnMap">‘${esc(q)}’ 결과 지도에서 보기</button>`:`<div class="empty">${KM.status==='ok'?'검색 중이거나 결과가 없어요':'결과가 없어요'}</div>`)
+  :`<div class="sHome"><span>${sv('<path d="M4 11l8-6.5 8 6.5V20h-5v-5h-6v5H4z"/>',15,'fill="#191919" stroke="none"')} 집</span><span>회사/학교</span><span>${MIC.pinO()} 서울 성북구 …</span><em>편집</em></div><div class="sTabs"><b>최근</b><span>장소</span><span>주소</span><span>대중교통</span><span>길찾기</span></div>${recent.map(r=>`<button class="sRow" data-act="recentQ" data-q="${esc(r)}">${IC.search(18)}<span><b style="font-weight:500">${esc(r)}</b></span><em>11.27</em></button>`).join('')}`}</div></div>`;
+}
+function placeView(){
+ const p=P(S.map.placeId);const ks=S.ctx.filter(k=>k.placeId===p.id);
+ const first=prio(ks.filter(k=>k.stage!=='다녀옴'))[0]||ks[0];
+ const sec=ks.length?`<div class="eonSec"><div class="ehead" style="margin-bottom:6px">${sym(14)}카나나 언젠가<span class="lock">${IC.lock(10)}나에게만 보여요</span></div>${ks.map(k=>{const c=chatOf(k.chatId);return `<div class="ctx"><div style="display:flex;gap:6px;align-items:center">${tag(k.stage)}<b style="font-size:14px">${esc(listName(c))}</b></div><div class="ereason" style="margin-top:3px">${esc(k.reason)}${k.appt?` · 약속 ${md(k.appt)} ${hm(k.appt)}`:''}</div><div class="btns">${k===first?`<button class="b pri" data-act="sendFromMap" data-ctx="${k.id}">${esc(c.name)}에게 보내기</button><button class="b sec" data-act="routeSheet">길찾기</button>`:`<button class="b sec" data-act="sendFromMap" data-ctx="${k.id}">${esc(c.name)}에게 보내기</button>`}<button class="b ter" data-act="viewChat" data-ctx="${k.id}">대화 보기</button>${S.set.preset==='active'?`<button class="b ter" data-act="why" data-ctx="${k.id}">왜 담았나요?</button>`:''}</div></div>`}).join('')}</div>`:'';
+ const tab=S.map.ptab||'홈';
+ return `<div class="pDet"><button class="pdX" data-act="mapBack" aria-label="닫기">${IC.x(18)}</button><div class="place" data-sk="pl"><div class="pdPh">${[0,1,2].map(i=>`<i style="background:linear-gradient(${120+i*50}deg,${p.c[0]},${p.c[1]})"></i>`).join('')}</div>
+ <div class="info"><h2>${esc(p.place_name)} <small>${esc(p.cat)}</small></h2>${p.star?`<div class="pkM" style="font-size:15px"><b class="rt">${p.star.toFixed(1)}</b> ${stars()} <span class="g">(${Math.round(p.star*3)}) ›</span></div>`:''}</div>
+ <div class="pTabs2">${['홈','사진','후기','블로그','랭킹','정보'].map(t=>`<button class="${tab===t?'on':''}" data-act="ptab" data-v="${t}">${t}</button>`).join('')}</div>
+ ${tab==='홈'?`<div class="pInfo"><div>${MIC.locate()}<span><b>영업 중</b> <span class="g">${esc(p.hours||'')}</span></span></div><div>${MIC.pinO()}<span>${esc(p.full_address||('서울 '+p.address_name))} <em>복사</em></span></div>${p.phone?`<div>${sv('<path d="M6.5 3.5h3l1.5 4.2-2 1.4a11 11 0 0 0 5.9 5.9l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/>',18)}<span style="text-decoration:underline">${esc(p.phone)}</span> <em>복사</em></div>`:''}<button class="b sec" style="margin:6px auto 0;border-radius:20px">정보 전체보기 ›</button></div>${sec}<div class="pEdit">${sv('<path d="M4 20h4L19 9l-4-4L4 16z"/>',16)} 정보 수정 제안</div>${p.real&&/^https?:\/\//.test(String(p.place_url||''))?`<a class="pEdit" href="${esc(String(p.place_url).replace('http://','https://'))}" target="_blank" rel="noopener" style="color:${MB}">실제 카카오맵에서 열기</a>`:''}`:`<div class="empty">${tab} 탭은 카카오맵 기존 화면 자리예요</div>${sec}`}
+ </div>${actBar(p.id)}</div>`;
+}
+function favView(){
+ const chip=S.map.favChip||'all';const by={};S.ctx.forEach(k=>{(by[k.chatId]=by[k.chatId]||[]).push(k)});
+ const eonN=Object.keys(by).length;
+ const mine=[{n:'기본 그룹',c:S.myList.length},{n:'성북동',c:13},{n:'제주도',c:22}];
+ const mon=S.map.monthly?`<button class="mBanner" style="position:static;margin:0 0 8px;width:100%" data-act="openRoom" data-id="${S.map.monthly.chatId}">${sym(14)} 이번 달, <b>${esc(withName(chatOf(S.map.monthly.chatId)))}과 아직 안 간 곳 ${S.map.monthly.n}곳</b><br><small style="color:#777">한 달에 한 번 정리해 드려요</small></button>`:'';
+ const eonRows=Object.entries(by).map(([cid,ks])=>{const c=chatOf(cid);const left=ks.filter(k=>k.stage!=='다녀옴').length;return `<button class="gRow" data-act="openRoom" data-id="${cid}"><span class="gEon">${sym(16)}</span><span class="mid"><b>${esc(listName(c))}</b><small>${ks.length}개 · 안 간 곳 ${left} · ${c.type==='dm'?'1:1':'단톡'} · 나에게만</small></span>${IC.chev()}</button>`}).join('');
+ const ai=S.ctx.filter(k=>k.savedBy==='ai');
+ const mineRows=mine.map((g,i)=>`<button class="gRow" ${i===0?'data-act="openRoom" data-id="__mine"':''}>${MIC.star()}<span class="mid"><b>${g.n}</b><small>${g.c}개${i===2?' · 구독 0':''}</small></span><span class="sw on"><i></i></span></button>`).join('');
+ return `<div class="map" style="flex:none;height:150px">${mapBase('',[],'fav')}</div><div class="mList static"><div class="grab2"></div>
+ <div class="fchips"><span class="fchip">업데이트순 ▾</span><button class="fchip ${chip==='all'?'on':''}" data-act="favChip" data-v="all">전체 ${mine.length+eonN}</button><button class="fchip ${chip==='mine'?'on':''}" data-act="favChip" data-v="mine">내 그룹 ${mine.length}</button><button class="fchip ${chip==='eon'?'on':''}" data-act="favChip" data-v="eon">${sym(13)} 카나나 언젠가 ${eonN}</button></div>
+ <div class="body" data-sk="fav">${mon}${chip!=='eon'?mineRows:''}${chip!=='mine'?`${chip==='all'&&eonN?'<div class="sec" style="padding:10px 0 4px">카나나 언젠가 · 대화방별</div>':''}${eonRows||(chip==='eon'?'<div class="empty">대화에서 담으면 여기에 대화방별 그룹이 생겨요</div>':'')}${S.set.preset==='active'&&ai.length?`<button class="gRow" data-act="openRoom" data-id="__ai"><span class="gEon" style="background:var(--grad)">${sym(16,'white')}</span><span class="mid"><b>AI가 담은 장소</b><small>${ai.length}개 · 근거 보기 · 일괄 정리</small></span>${IC.chev()}</button>`:''}`:''}<button class="b sec full" style="margin-top:12px;border-radius:12px">새 그룹 추가</button></div></div>`;
+}
+function roomListView(){
+ const id=S.map.roomId;const isAi=id==='__ai',isMine=id==='__mine';const c=isAi||isMine?null:chatOf(id);
+ let list=isMine?S.myList.map(pid=>({id:'m'+pid,placeId:pid,stage:null,mine:true})):isAi?S.ctx.filter(k=>k.savedBy==='ai'):S.ctx.filter(k=>k.chatId===id);
+ if(!isMine&&S.map.stF!=='전체')list=list.filter(k=>k.stage===S.map.stF);
+ const sort=S.map.sort;
+ const sorted=isMine?list:sort==='time'?[...list].sort((a,b)=>b.createdAt-a.createdAt):(S.set.preset==='little'&&sort==='prio')?[...list].sort((a,b)=>a.createdAt-b.createdAt):sort==='person'?[...list].sort((a,b)=>a.people.join().localeCompare(b.people.join())):prio(list);
+ const item=k=>{const p=P(k.placeId);const by=k.savedBy==='ai'?'AI가 담음':k.savedBy==='direct'?'직접 담음':'';
+  return `<div class="gPlace ${S.map.hl===k.id?'hl':''}"><div class="gpT">${k.mine?MIC.star():`<span class="gEon sm">${sym(12)}</span>`}<button class="mid" data-act="openPlace" data-pid="${p.id}" style="text-align:left"><b>${esc(p.place_name)}</b> <small>${esc(p.cat)}</small><div class="pkM"><b style="color:${k.stage==='다녀옴'?'#999':'#191919'}">${k.stage==='다녀옴'?'다녀옴':'영업 중'}</b> <span class="g">${esc(p.dist||'')} · ${esc(p.address_name)}</span></div></button><span class="g">⋯</span></div>
+  ${k.mine?'':`<div class="src" style="padding-left:30px">${tag(k.stage)} ${isAi?esc(chatOf(k.chatId).name)+' · ':''}${md(k.createdAt)}${by?' · '+by:''}${k.visit?' · '+esc(k.visit):''}${k.mentions>1?` · 언급 ${k.mentions}`:''}</div>`}
+  <div class="pkPh" style="padding-left:30px">${[0,1,2].map(i=>`<i style="background:linear-gradient(${120+i*50}deg,${p.c[0]},${p.c[1]})"></i>`).join('')}</div>
+  ${k.mine?'':`<div class="btns" style="padding-left:30px;margin-top:6px"><button class="sb" data-act="viewChat" data-ctx="${k.id}">대화 보기</button>${k.stage!=='다녀옴'&&!isAi?`<button class="sb" data-act="markDone" data-ctx="${k.id}">다녀왔어요</button>`:''}${S.set.preset==='active'?`<button class="sb" data-act="why" data-ctx="${k.id}">왜?</button>`:''}${isAi?`<button class="sb" data-act="dropCtx" data-ctx="${k.id}">빼기</button>`:''}</div>`}</div>`};
+ const notYet=sorted.filter(k=>k.stage!=='다녀옴'),done=sorted.filter(k=>k.stage==='다녀옴');
+ const sorts=[['prio',S.set.preset==='little'?'담은 순':'우선순위'],['time','시간순'],...(c&&c.type==='group'||isAi?[['person','친구순']]:[])];
+ const title=isMine?'기본 그룹':isAi?'AI가 담은 장소':listName(c);
+ return `<div class="map" style="flex:none;height:110px">${mapBase('',[],'room')}</div><div class="mList static"><div class="grab2"></div><div class="gHead"><div><b>${esc(title)}</b><small>${IC.lock(11)} ${isMine?'비공개':'카나나 언젠가 · 나에게만 보여요'}</small></div><button aria-label="더보기">${MIC.dots()}</button><button data-act="mapBack" aria-label="닫기">${IC.x(20)}</button></div>
+ ${isMine?'':`<div class="fchips"><span class="fchip">전체 ${list.length} ▾</span>${sorts.map(s=>`<button class="fchip ${sort===s[0]?'on':''}" data-act="sort" data-v="${s[0]}">${s[1]}</button>`).join('')}<button class="fchip ${S.map.stF!=='전체'?'on':''}" data-act="cycleSt">상태 ${S.map.stF==='전체'?'▾':': '+S.map.stF}</button></div>`}
+ <div class="body" data-sk="rl">${notYet.length?`${isMine?'':`<div class="sec">아직 안 간 곳 ${notYet.length}</div>`}${notYet.map(item).join('')}`:''}${done.length?`<div class="sec">다녀온 곳 ${done.length}</div>${done.map(item).join('')}`:''}${!list.length?'<div class="empty">담은 곳이 없어요</div>':''}
+ ${isAi&&list.length?`<div style="padding:12px 0"><button class="b sec full" data-act="clearAi">AI가 담은 곳 모두 빼기</button></div>`:''}</div></div>`;
+}
+/* 카카오맵 인앱 공유 시트 → "채팅방에 공유했어요" */
+function mapShareSheet(){const sh=S.ui.mapShare;const list=Object.values(S.chats).filter(c=>c.type!=='bot').sort((a,b)=>lastMsg(b).ts-lastMsg(a).ts);
+ return `<div class="dim"><div class="sheet mShare"><div class="grab"></div><div class="psSearch" style="background:#fff;border:1px solid #ddd">${IC.search(18)}<span>공유하고 싶은 채팅방 검색</span></div><div class="pills" style="padding:10px 0 4px"><span class="pill on" style="height:32px;font-size:13.5px">채팅</span><span class="pill" style="height:32px;font-size:13.5px">친구</span></div>
+ <div class="msList">${list.map(c=>`<button class="row" style="padding:7px 0" data-act="mapShareSel" data-id="${c.id}">${chatAva(c)}<div class="mid"><div class="nm" style="font-weight:500">${esc(c.name)}${c.type==='group'?`<small>${c.count||c.members.length+1}</small>`:''}</div></div><span class="mRadio ${sh.sel===c.id?'on':''}"></span></button>`).join('')}</div>
+ ${sh.sel?`<button class="mSend" data-act="mapShareSend">1 보내기</button>`:`<div class="msApps"><span><i>${sv('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',20)}</i>URL복사</span><span><i>${sv('<path d="M12 4c-5 0-9 3-9 6.8 0 2.4 1.6 4.5 4 5.7L6.3 20l4-2.5c.6.1 1.1.1 1.7.1 5 0 9-3 9-6.8S17 4 12 4z"/>',20)}</i>메시지</span><span><i>${MIC.dots()}</i>다른앱</span></div>`}</div></div>`}
+function saveSheet(){const pid=S.ui.save.pid;const on=S.myList.includes(pid);
+ return `<div class="dim"><div class="sheet"><div class="grab"></div><h3 style="font-size:17px">저장할 그룹</h3>${[['기본 그룹',S.myList.length+'개'],['제주도','22개 · 구독 0'],['성북동','13개']].map((g,i)=>`<button class="gRow" ${i===0?'data-act="saveMine" data-pid="'+pid+'"':''}>${MIC.star()}<span class="mid"><b>${g[0]}</b><small>${g[1]}</small></span><span style="color:${i===0&&on?MB:'#bbb'}">${i===0&&on?`<svg width="20" height="20" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.6L7 20z" fill="${MB}"/></svg>`:MIC.bm()}</span></button>`).join('')}<p style="font-size:12px">카나나 언젠가 그룹은 대화에서 담을 때만 채워져요 · 여기선 내 그룹에만 저장해요</p><button class="b sec full" data-act="sheetClose" style="border-radius:12px">완료</button></div></div>`}
 
 /* ===== 사용자 동작 ===== */
 function go(app,opt={}){S.app=app;Object.assign(app==='map'?S.map:S.talk,opt);render()}
@@ -1172,15 +1607,15 @@ function openChat(id){const c=chatOf(id);c.unread=0;S.app='talk';S.talk.view='ro
 function ctxToMap(ctxId,pid){
  const k=ctxId&&S.ctx.find(x=>x.id===ctxId);const p=pid||(k&&k.placeId);
  handoff('map',p?P(p).place_name:'',()=>{S.app='map';
-  if(k&&!pid){S.map.view='room';S.map.roomId=k.chatId;S.map.hl=k.id;setTimeout(()=>{S.map.hl=null;render()},1800)}
-  else{S.map.view='place';S.map.placeId=p;S.map.from=S.talk.chatId}
+  if(k&&!pid){S.map.peek=null;S.map.view='room';S.map.roomId=k.chatId;S.map.hl=k.id;setTimeout(()=>{S.map.hl=null;render()},1800)}
+  else{S.map.prev='home';S.map.view='place';S.map.placeId=p;S.map.ptab='홈';S.map.from=S.talk.chatId}
  })}
 const A={
  goHome(){S.app='home';render()},
  openApp(d){if(d.app==='talk'){S.app='talk'}else{S.app='map';if(S.map.monthly)S.map.monthlySeen=false}render()},
  tab(d){S.talk.tab=d.tab;S.talk.view='list';render()},
  openChat(d){openChat(d.id)},
- back(){if(S.talk.view==='eonSet'&&S.talk.setFrom){const c=S.talk.setFrom;S.talk.setFrom=null;return openChat(c)}S.talk.view=S.talk.view==='eonSet'?'eonHome':'list';if(S.talk.view==='list'&&S.talk.tab!=='more'&&S.talk.tab!=='chats')S.talk.tab='chats';render()},
+ back(){if(S.talk.view==='kanana'){S.talk.view='kset';return render()}if(S.talk.view==='kset'){S.talk.view='list';return render()}if(S.talk.view==='eonSet'&&S.talk.setFrom){const c=S.talk.setFrom;S.talk.setFrom=null;return openChat(c)}S.talk.view=S.talk.view==='eonSet'?'eonHome':'list';if(S.talk.view==='list'&&S.talk.tab!=='more'&&S.talk.tab!=='chats')S.talk.tab='chats';render()},
  coachOff(){S.ui.coach=null;render()},
  openEon(){if(!S.set.onboarded){S.talk.view='onb';S.talk.onb=0;log('tap','온보딩 시작 (더보기 › AI › 카나나 언젠가)')}else S.talk.view='eonHome';render()},
  openSet(){S.talk.view='eonSet';render()},
@@ -1206,8 +1641,8 @@ const A={
  eonToggle(){const c=chatOf(S.talk.chatId);if(!S.set.onboarded){S.talk.view='onb';S.talk.onb=0;return render()}if(!eligible(c)){return A.beta()}S.ui.sheet={kind:'toggle',chatId:c.id};render()},
  toggleRoom(){const c=chatOf(S.ui.sheet.chatId);c.on=!c.on;log('tap',`${c.name} 언젠가 ${c.on?'켜기':'끄기 (엔드포인트)'}`);S.ui.sheet=c.on?null:{kind:'offSummary',chatId:c.id};if(!c.on){S.dock[c.id]=null;S.cards[c.id]=null}render()},
  openRoomMap(d){S.ui.sheet=null;handoff('map','',()=>{S.app='map';S.map.view='room';S.map.roomId=d.id})},
- sheetClose(){S.ui.sheet=null;render()},
- linkTap(d){if(S.longPressed){S.longPressed=false;return}log('tap','링크 카드 탭 → 카카오맵 장소 상세');ctxToMap(null,d.pid)},
+ sheetClose(){S.ui.sheet=null;S.ui.hash=null;S.ui.share=null;S.ui.mapShare=null;S.ui.save=null;S.ui.plus=null;render()},
+ linkTap(d){if(S.longPressed){S.longPressed=false;return}log('tap','장소 카드 탭 → 카카오맵 열림');S.ui.splash=true;S.app='map';S.map.view='home';S.map.peek=d.pid;S.map.from=S.talk.chatId;render();setTimeout(()=>{S.ui.splash=false;render()},700)},
  plusTap(d){const a=S.anchor[d.mid];const mk=S.marks[d.mid];if(!a||!a.draft||mk.plus==='done')return;
   S.cards[S.talk.chatId]={kind:'q1',anchorId:d.mid,draft:a.draft,fromPlus:true};log('tap','[＋] 탭 → Q1');render()},
  q1(d){const cid=S.talk.chatId;const cd=S.cards[cid];if(!cd)return;S.cards[cid]=null;const a=S.anchor[cd.anchorId];
@@ -1248,10 +1683,25 @@ const A={
  sendMe(){sendMine()},
  pushTap(){const p=S.ui.push;S.ui.push=null;log('tap','푸시 탭');if(p.go.app==='talk'){const d=S.dock[p.go.chatId];if(d)d.open=true;openChat(p.go.chatId)}else if(p.go.prep){S.app='map';S.map.view='place';S.map.placeId=S.ctx.find(k=>k.id===p.go.prep).placeId;S.ui.sheet={kind:'prep',ctxId:p.go.prep};render()}else{S.app='map';S.map.view=p.go.view||'fav';S.map.seg='eon';render()}},
  /* 맵 */
- mapTab(d){S.map.view=d.v;if(d.v==='eon'){S.map.monthlySeen=true;S.map.focus=null}if(d.v==='fav')S.map.monthlySeen=true;render()},
+ mapTab(d){S.map.view=d.v;S.map.peek=null;if(d.v==='eon'){S.map.monthlySeen=true;S.map.focus=null;log('tap','카카오맵 → 카나나 언젠가 지도')}if(d.v==='fav')S.map.monthlySeen=true;render()},
+ mapPeek(d){S.map.peek=d.pid;render()},
+ peekClose(){S.map.peek=null;render()},
+ ptab(d){S.map.ptab=d.v;render()},
+ favChip(d){S.map.favChip=d.v;render()},
+ openResult(d){S.map.view='results';S.map.peek=d.pid;render()},
+ recentQ(d){S.map.q=d.q;S.map.view='results';S.map.peek=null;const local=Object.values(PLACES).filter(p=>!p.real&&(p.place_name.includes(d.q)||d.q.split(' ').some(w=>w&&(p.address_name.includes(w)||p.cat.includes(w))))).map(p=>p.id);if(KM.status==='ok')kakaoSearch(d.q,r=>{S.map.results=r.length?r.map(x=>fromKakao(x).id):local;render()});else S.map.results=local;render()},
+ saveSheet(d){S.ui.save={pid:d.pid};render()},
+ mapShare(d){S.ui.mapShare={pid:d.pid,sel:null};log('tap','카카오맵 공유하기');render()},
+ mapShareSel(d){S.ui.mapShare.sel=S.ui.mapShare.sel===d.id?null:d.id;render()},
+ mapShareSend(){const sh=S.ui.mapShare;S.ui.mapShare=null;log('tap',`카카오맵 → 카카오톡 공유 → ${chatOf(sh.sel).name}`);addMsg(sh.sel,{a:'나',link:sh.pid},{gap:20000});toast({kind:'shared',text:'채팅방에 공유했어요.',goChat:sh.sel});render()},
+ goChat(d){S.ui.toast=null;openChat(d.id)},
+ kset(){S.talk.view='kset';render()},
+ kanana(){S.talk.view='kanana';render()},
+ plusMenu(){S.ui.plus=true;S.talk.kb=false;render()},
+ plusEon(){S.ui.plus=null;A.eonToggle()},
  mapSearch(){S.map.view='search';render();setTimeout(()=>{const e=document.getElementById('mapQ');e&&e.focus()},30)},
- mapBack(){if(S.map.view==='place'&&S.map.from&&S.map.backTalk){S.map.backTalk=false;return handoff('talk','',()=>openChat(S.map.from))}S.map.view=S.map.view==='place'&&S.map.roomId?'room':S.map.view==='room'?'fav':'home';if(S.map.view!=='room')S.map.roomId=S.map.view==='room'?S.map.roomId:null;render()},
- openPlace(d){S.map.placeId=d.pid;S.map.view='place';S.map.focus=d.pid;render()},
+ mapBack(){const v=S.map.view;if(v==='place'){S.map.view=S.map.prev||'home';S.map.ptab='홈'}else if(v==='room')S.map.view='fav';else if(v==='search')S.map.view=S.map.results&&S.map.results.length&&S.map.q?'results':'home';else S.map.view='home';render()},
+ openPlace(d){if(S.map.view!=='place')S.map.prev=S.map.view;S.map.placeId=d.pid;S.map.view='place';S.map.ptab='홈';S.map.focus=d.pid;render()},
  openRoom(d){S.map.view='room';S.map.roomId=d.id;S.map.stF='전체';render()},
  favSeg(d){S.map.seg=d.v;render()},
  sort(d){S.map.sort=d.v;render()},
@@ -1265,7 +1715,29 @@ const A={
  saveMine(d){const i=S.myList.indexOf(d.pid);i>=0?S.myList.splice(i,1):S.myList.push(d.pid);log('tap','내 리스트 '+(i>=0?'해제':'저장'));render()},
  routeSheet(){S.ui.sheet={kind:'route'};render()},
  hoodBanner(){S.map.view='eon';render()},
- resultsOnMap(){S.map.view='home';render()}
+ navRecent(){S.app='home';render()},
+ navBack(){if(S.ui.hash||S.ui.share||S.ui.picker||S.ui.sheet||S.ui.mapShare||S.ui.save||S.ui.plus){S.ui.hash=S.ui.share=S.ui.picker=S.ui.sheet=S.ui.mapShare=S.ui.save=S.ui.plus=null;return render()}
+  if(S.app==='talk'&&(S.talk.view==='kset'||S.talk.view==='kanana')){S.talk.view=S.talk.view==='kanana'?'kset':'list';return render()}
+  if(S.app==='talk'){if(S.talk.drawer){S.talk.drawer=false;return render()}if(S.talk.kb){S.talk.kb=false;return render()}if(S.talk.view==='list'){S.app='home';return render()}if(S.talk.view==='onb')return A.onbBack();return A.back()}
+  if(S.app==='map'){if(S.map.view==='home'){S.app='home';return render()}return A.mapBack()}render()},
+ kbOpen(){if(TOUCH)return;if(!S.talk.kb){S.talk.kb=true;S.ui.scrollBottom=true;render();const e=document.getElementById('chatInput');e&&e.focus()}},
+ kbClose(d,el){if(S.talk.kb){S.talk.kb=false;render()}},
+ key(d){typeKey(d.k)},
+ hashOpen(){S.talk.draft='#';S.talk.kb=!TOUCH;render();const e=document.getElementById('chatInput');if(e){e.focus();e.setSelectionRange(1,1)}},
+ hashSubmit(){const q=(S.talk.draft||'').replace(/^#\s*/,'').trim();if(!q)return;S.talk.draft='';S.talk.kb=false;S.ui.hash={q,results:[]};log('tap',`# 검색 ‘${q}’`);
+  const local=Object.values(PLACES).filter(p=>!p.real&&(p.place_name.includes(q)||p.cat.includes(q)||p.address_name.includes(q)||q.split(' ').some(w=>w&&(p.address_name.includes(w)||p.cat.includes(w))))).map(p=>p.id);
+  if(KM.status==='ok'){kakaoSearch(q,d=>{S.ui.hash&&(S.ui.hash.results=d.length?d.map(x=>fromKakao(x).id):local);render()})}else S.ui.hash.results=local;render()},
+ hashShare(d){const cid=S.talk.chatId;S.ui.hash=null;log('tap','# 검색 결과 공유 → 장소 카드');addMsg(cid,{a:'나',link:d.pid},{gap:20000})},
+ drawer(){S.talk.drawer=true;S.talk.kb=false;render()},
+ drawerClose(){S.talk.drawer=false;render()},
+ drawerToggle(){const c=chatOf(S.talk.chatId);c.on=!c.on;log('tap',`${c.name} 언젠가 ${c.on?'켜기':'끄기 (엔드포인트)'} · 서랍 메뉴`);if(!c.on){S.talk.drawer=false;S.dock[c.id]=null;S.cards[c.id]=null;S.ui.sheet={kind:'offSummary',chatId:c.id}}render()},
+ tabMoreEon(){S.talk.tab='more';A.openEon()},
+ mapClearQ(){if(S.map.view==='results'&&S.map.peek){S.map.peek=null;return render()}S.map.q='';S.map.results=[];S.map.view='home';S.map.peek=null;render()},
+ shareStart(d){S.ui.share={pid:d.pid};log('tap','카카오맵 공유 → 공유 시트');render()},
+ sharePick(d){const pid=S.ui.share.pid;S.ui.share=null;handoff('talk','공유',()=>{S.app='talk';S.talk.view='list';S.talk.tab='chats';S.ui.picker={pid,sel:d.id||null}})},
+ pickChat(d){S.ui.picker.sel=d.id;render()},
+ pickSend(){const pk=S.ui.picker;if(!pk.sel)return;S.ui.picker=null;openChat(pk.sel);log('tap',`카카오맵 → 카카오톡 공유 → ${chatOf(pk.sel).name}`);addMsg(pk.sel,{a:'나',link:pk.pid},{gap:20000})},
+ resultsOnMap(){S.map.view='results';S.map.peek=null;render()}
 };
 function sendMine(){const el=document.getElementById('chatInput');const t=(el&&el.value||'').trim();if(!t)return;S.talk.draft='';el.value='';addMsg(S.talk.chatId,{a:'나',t},{gap:30000})}
 function findPast(){
@@ -1283,8 +1755,8 @@ function bindInput(){
  scr.addEventListener('pointerdown',e=>{const b=e.target.closest('.bub');if(!b||!S.talk.chatId)return;const mid=b.dataset.mid;lpT=setTimeout(()=>{const m=chatOf(S.talk.chatId).msgs.find(x=>x.id===mid);if(!m)return;S.longPressed=true;S.ui.sheet={kind:'menu',mid,link:!!m.link&&S.set.onboarded};render()},550)});
  ['pointerup','pointerleave','pointercancel'].forEach(ev=>scr.addEventListener(ev,()=>clearTimeout(lpT)));
  scr.addEventListener('contextmenu',e=>{if(e.target.closest('.bub'))e.preventDefault()});
- scr.addEventListener('input',e=>{if(e.target.id==='chatInput'){const had=!!S.talk.draft;S.talk.draft=e.target.value;if(had!==!!S.talk.draft)render()}if(e.target.id==='mapQ'){S.map.q=e.target.value;clearTimeout(KM.qt);if(KM.status==='ok'){KM.qt=setTimeout(()=>kakaoSearch(S.map.q,d=>{S.map.results=d.map(x=>fromKakao(x).id);log('rule',`카카오 장소 검색 ‘${S.map.q}’ → ${d.length}곳`);render()}),350)}render()}if(e.target.id==='sendDraft'&&S.ui.sheet)S.ui.sheet.draft=e.target.value});
- scr.addEventListener('keydown',e=>{if(e.target.id==='chatInput'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();sendMine()}});
+ scr.addEventListener('input',e=>{if(e.target.id==='chatInput'){const had=!!S.talk.draft;S.talk.draft=e.target.value;if(had!==!!S.talk.draft)render()}if(e.target.id==='mapQ'){S.map.q=e.target.value;clearTimeout(KM.qt);if(KM.status!=='ok'){const qn=S.map.q.replace(/\s/g,'');S.map.results=qn?Object.values(PLACES).filter(p=>!p.real&&(p.place_name.includes(qn)||p.address_name.includes(qn)||p.cat.includes(qn)||HOODS.some(h=>qn.includes(h.n)&&p.address_name.includes(h.n)))).map(p=>p.id):[]}if(KM.status==='ok'){KM.qt=setTimeout(()=>kakaoSearch(S.map.q,d=>{S.map.results=d.map(x=>fromKakao(x).id);log('rule',`카카오 장소 검색 ‘${S.map.q}’ → ${d.length}곳`);render()}),350)}render()}if(e.target.id==='sendDraft'&&S.ui.sheet)S.ui.sheet.draft=e.target.value});
+ scr.addEventListener('keydown',e=>{if(e.target.id==='chatInput'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();if((e.target.value||'').trim().startsWith('#')){S.talk.draft=e.target.value;A.hashSubmit()}else sendMine()}});
  document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const n=el.dataset.act;
   if(el.closest('#screen')){if(A[n]){if(n==='sheetClose'&&el.classList.contains('dim')&&e.target!==el)return;A[n](el.dataset,el)}}
   else if(PA[n]){PA[n](el.dataset,el)}});
@@ -1358,7 +1830,11 @@ const SCREENS=[
  {id:'C-2',n:'채팅방 로고 시트',go(){PX.sample();openChat('minji');S.ui.sheet={kind:'toggle',chatId:'minji'};render()}},
  {id:'C-3',n:'OFF 마무리 시트',go(){PX.sample();openChat('minji');S.chats.minji.on=false;S.ui.sheet={kind:'offSummary',chatId:'minji'};render()}},
  {id:'C-4',n:'범위 밖 베타 안내',go(){PX.skipOnb();openChat('grad');S.ui.sheet={kind:'beta'};render()}},
- {id:'F-2',n:'즐겨찾기 › 카나나 언젠가',go(){PX.sample();S.app='map';S.map.view='fav';S.map.seg='eon';render()}},
+ {id:'F-2',n:'저장 › 카나나 언젠가 그룹',go(){PX.sample();S.app='map';S.map.view='fav';S.map.favChip='eon';render()}},
+ {id:'M-1',n:'카카오맵 홈',go(){PX.sample();S.app='map';S.map.view='home';render()}},
+ {id:'M-2',n:'장소 미리보기 카드',go(){PX.sample();S.app='map';S.map.view='home';S.map.peek='p1';render()}},
+ {id:'M-3',n:'카카오맵 공유 → 채팅방',go(){PX.sample();S.app='map';S.map.view='place';S.map.placeId='p3';S.ui.mapShare={pid:'p3',sel:null};render()}},
+ {id:'K-S',n:'카톡 설정 › 카나나',go(){PX.skipOnb();S.talk.view='kanana';render()}},
  {id:'F-2b',n:'채팅방별 리스트 상세',go(){PX.sample();S.app='map';S.map.view='room';S.map.roomId='minji';render()}},
  {id:'H-1',n:'언젠가 탭 지도',go(){PX.sample();S.app='map';S.map.view='eon';render()}},
  {id:'H-2',n:'장소 상세 · 언젠가 섹션',go(){PX.sample();S.app='map';S.map.view='place';S.map.placeId='p1';render()}},
